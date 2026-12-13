@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القياس الذكي — نموذج تفاعلي</title>
+<meta name="claude:search" content="نموذج أولي تفاعلي لمنصة قياس ميداني ورسم مخططات الغرف بأجهزة الليزر عبر البلوتوث. يضم تطبيق المهندس داخل إطار هاتف مع محرر الغرف والقياس الحي وتوثيق الصور والتصدير، ولوحة المشرفين للمراجعة والاعتماد، ولوحة الأدمن، وبوابة العميل. واجهة عربية من اليمين لليسار بألوان الفحم والأحمر الليزري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,.ph{color-scheme:light dark;--bg:light-dark(#F4F3EF,#111315);--card:light-dark(#FFFFFF,#1B1E21);--sunk:light-dark(#ECEAE4,#16191B);--ink:light-dark(#16191C,#EEF0F1);--mute:light-dark(#5B636A,#A3ABB2);--line:light-dark(#E0DDD6,#2E3338);--laser:light-dark(#C8341B,#FF6A4D);--on-laser:light-dark(#FFFFFF,#1A0C08);--laser-t:light-dark(#FBE5DF,#3A211C);--teal:light-dark(#1D6670,#6CC0CA);--teal-t:light-dark(#DDEEEF,#17343A);--ok:light-dark(#2B7A4B,#6BC992);--ok-t:light-dark(#DFF1E6,#173323);--warn:light-dark(#9A5B00,#F0B050);--warn-t:light-dark(#FBEFD9,#3A2C12);--char:light-dark(#22272B,#2A2F34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.ph.lt{color-scheme:light}.ph.dk{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--laser);outline-offset:2px}
+.scroll{overflow-x:auto}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--char);color:#F2F2F0;color-scheme:dark}
+.top-in{max-width:1320px;margin:auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end}
+.brand{display:flex;gap:12px;align-items:center;padding-bottom:14px}
+.brand h1{margin:0;font-size:22px;line-height:1.1;font-weight:700}
+.brand p{margin:0;font-size:13px;color:#B8BEC3}
+.mark{width:38px;height:38px;flex:none}
+.surf{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+.surf a{flex:none;color:#C9CED2;text-decoration:none;padding:11px 16px 13px;border-radius:10px 10px 0 0;font-weight:500;font-size:14px}
+.surf a[aria-current=true]{background:var(--bg);color:var(--ink)}
+.note{max-width:1320px;margin:auto;padding:10px 20px 0;font-size:13px;color:var(--mute)}
+</style>
+<header class="top">
+ <div class="top-in">
+  <div class="brand">
+   <svg class="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#C8341B"/><path d="M9 29V11h22" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="28" r="3.6" fill="#fff"/><path d="M9 29l18.5-0.8" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2.4"/></svg>
+   <div><h1>القياس الذكي</h1><p>نموذج تفاعلي كامل — حسب وثيقة SRS v1.0</p></div>
+  </div>
+  <nav class="surf" id="surf">
+   <a href="#app" data-s="app">تطبيق المهندس</a>
+   <a href="#engineers" data-s="engineers">لوحة المهندسين والمشرفين</a>
+   <a href="#admin" data-s="admin">لوحة الإدارة</a>
+   <a href="#client" data-s="client">بوابة العميل</a>
+  </nav>
+ </div>
+</header>
+<p class="note">بيانات تجريبية. جهاز الليزر مُحاكى داخل النموذج، والتصدير والمشاركة لا يُنشئان ملفات حقيقية. الإجراءات مترابطة بين الواجهات: أرسل مخططًا للمراجعة من التطبيق، واعتمده من لوحة المشرف، فيظهر في بوابة العميل.</p>
+
+<style>
+main{max-width:1320px;margin:auto;padding:18px 20px 60px}
+.stage{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+.ph{width:100%;max-width:400px;height:820px;margin-inline:auto;border-radius:46px;background:#0B0C0D;padding:11px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.scr{height:100%;border-radius:36px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:12px;font-weight:600;direction:ltr}
+.sbar span{display:flex;gap:6px;align-items:center}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+.side h2{font-size:32px;line-height:1.1;margin:8px 0 10px}
+.side p{max-width:60ch;color:var(--mute);margin:0 0 14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:12px 0}
+.flow button{display:flex;gap:10px;align-items:center;text-align:start;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);min-height:48px}
+.flow button b{display:block;font-weight:600}.flow button small{color:var(--mute)}
+.flow button[aria-current=true]{border-color:var(--laser);box-shadow:inset 0 0 0 1px var(--laser)}
+.flow i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);color:var(--laser);flex:none}
+</style>
+<main id="main"></main>
+
+<style>
+/* app components */
+.ah{display:flex;align-items:center;gap:8px;padding:6px 14px 10px}
+.ah h3{margin:0;font-size:20px;flex:1;line-height:1.2}
+.ah small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--ink)}
+.ib:hover{background:var(--sunk)}
+.ib.on{background:var(--laser-t);color:var(--laser)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sm .ic,.ic.sm{width:18px;height:18px}
+.pad{padding:0 14px}
+.search{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:44px;margin:0 14px 10px}
+.search input{border:0;background:none;flex:1;font-size:16px;outline:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}
+.chip{flex:none;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;min-height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pc{display:block;width:100%;text-align:start;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.pc .cv{height:112px;position:relative}
+.pc .meta{padding:10px 12px 12px}
+.pc b{font-size:16px}
+.row{display:flex;gap:8px;align-items:center}
+.sp{flex:1}
+.mu{color:var(--mute);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 9px;border-radius:99px;font-weight:500;white-space:nowrap}
+.b-draft{background:var(--sunk);color:var(--mute)}.b-review{background:var(--warn-t);color:var(--warn)}.b-returned{background:var(--laser-t);color:var(--laser)}.b-approved{background:var(--ok-t);color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:var(--laser);color:var(--on-laser)}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.t{background:var(--teal);color:var(--card)}
+.btn.w{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.fab{position:absolute;bottom:84px;inset-inline-start:auto;inset-inline-end:16px;width:56px;height:56px;border-radius:18px;background:var(--laser);color:var(--on-laser);display:grid;place-items:center;box-shadow:0 10px 24px -10px var(--laser);z-index:3}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 4px 14px}
+.nav button{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mute);padding:6px 0;min-height:48px}
+.nav button[aria-current=true]{color:var(--laser);font-weight:600}
+.fld{display:grid;gap:4px;margin-bottom:12px}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.fld textarea{height:80px;padding:10px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.sec{font-size:13px;color:var(--mute);font-weight:600;margin:16px 0 8px}
+.li{display:flex;gap:10px;align-items:center;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;width:100%;text-align:start;min-height:52px}
+.toast{position:absolute;left:14px;right:14px;top:44px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;z-index:20;animation:up .25s}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:10;display:flex;align-items:flex-end}
+.sheet{background:var(--bg);width:100%;border-radius:22px 22px 0 0;padding:10px 16px 22px;max-height:88%;overflow:auto;animation:up .2s}
+.sheet .grab{width:40px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 12px}
+.sheet h4{margin:0 0 12px;font-size:18px}
+.seg{display:flex;background:var(--sunk);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:13px;font-weight:500;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 8px}
+.stats small{display:block;font-size:11px;color:var(--mute)}
+.stats b{font-size:15px;direction:ltr;display:block;text-align:start}
+.warnbox{display:flex;gap:8px;align-items:center;background:var(--warn-t);color:var(--warn);border-radius:12px;padding:8px 10px;font-size:13px;margin-bottom:8px}
+.mbar{background:var(--char);color:#F1F1EF;color-scheme:dark;padding:10px 12px 12px;border-radius:18px 18px 0 0}
+.mbar .rd{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.rdc{flex:none;background:#343A40;border-radius:10px;padding:5px 10px;font-size:13px;direction:ltr;min-height:38px;text-align:center;color:#fff}
+.rdc small{display:block;color:#AEB4B9;font-size:10px}
+.rdc.new{background:#C8341B}
+.trig{width:56px;height:56px;border-radius:50%;background:#C8341B;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px #4A2018}
+.trig:disabled{background:#4B5156;box-shadow:none}
+.wl{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:6px;width:100%;text-align:start;min-height:46px}
+.wl.sel{border-color:var(--laser);box-shadow:inset 0 0 0 1px var(--laser)}
+.wl .n{width:26px;height:26px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.wl.sel .n{background:var(--laser);color:var(--on-laser)}
+.wl input{width:76px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;direction:ltr;font-size:16px}
+.src{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--teal-t);color:var(--teal)}
+.src.m{background:var(--sunk);color:var(--mute)}
+.tabs3{display:flex;gap:4px;padding:0 14px 8px}
+.tabs3 button{flex:1;display:flex;gap:5px;align-items:center;justify-content:center;padding:8px 4px;border-radius:10px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);min-height:40px}
+.tabs3 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.canvas{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;touch-action:none}
+.cvtools{position:absolute;top:8px;inset-inline-end:8px;display:flex;flex-direction:column;gap:4px}
+.cvtools button{width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.cvtools2{position:absolute;top:8px;inset-inline-start:8px;display:flex;gap:4px}
+.cvtools2 button{width:36px;height:36px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.cvtools2 button:disabled{opacity:.4}
+.sw{position:relative;width:46px;height:28px;border-radius:99px;background:var(--line);flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw[aria-checked=true]{background:var(--laser)}
+.sw[aria-checked=true]::after{inset-inline-start:21px}
+.pulse{animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.35}}
+.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--sunk);color:var(--mute)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+
+<style>
+/* web panels */
+.web{display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:720px}
+@media(max-width:860px){.web{grid-template-columns:minmax(0,1fr)}.wside{display:flex;overflow-x:auto;gap:4px;padding:10px!important}.wside .wsh{display:none}.wside button{flex:none}}
+.wside{background:var(--sunk);padding:16px 12px;border-inline-end:1px solid var(--line)}
+.wside .wsh{font-size:12px;color:var(--mute);margin:4px 8px 10px;font-weight:600}
+.wside button{display:flex;gap:10px;align-items:center;width:100%;padding:10px;border-radius:10px;text-align:start;font-weight:500;min-height:44px}
+.wside button[aria-current=true]{background:var(--card);color:var(--laser);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wmain{padding:20px 24px 30px}
+.wtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.wtop h2{margin:0;font-size:26px;line-height:1.15;flex:1}
+.role{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.role select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.kpi small{color:var(--mute);font-size:13px;display:block}
+.kpi b{font-size:28px;line-height:1.2;display:block}
+.kpi span{font-size:12px;color:var(--ok)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.panel h4{margin:0 0 10px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:600;color:var(--mute);font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 50px;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--teal)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mute);height:100%;justify-content:flex-end}
+.cols i{width:100%;max-width:34px;border-radius:6px 6px 0 0;background:var(--laser)}
+.lnk{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--bg);border-radius:18px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.modal h4{margin:0 0 14px;font-size:20px}
+.wtoast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:60;font-size:14px;animation:up .25s;max-width:90vw}
+.cm{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none;background:var(--teal-t);color:var(--teal)}
+.mapbox{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+</style>
+
+<script>
+{
+// ---------- icons ----------
+const P={
+home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+task:'<rect x="4" y="4" width="16" height="17" rx="3"/><path d="m8 12 3 3 5-6"/>',
+list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+bt:'<path d="m7 7 10 10-5 4V3l5 4L7 17"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+back:'<path d="m9 18 6-6-6-6"/>',
+laser:'<rect x="3" y="8" width="10" height="8" rx="2"/><path d="M13 12h8" stroke-dasharray="2 2"/><circle cx="21" cy="12" r=".6"/>',
+door:'<path d="M4 20V4h9v16M13 20a9 9 0 0 0-9-9"/>',
+win:'<rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4 12h16M12 6v12"/>',
+height:'<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>',
+wall:'<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
+zin:'<circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-3.5-3.5"/>',
+zout:'<circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-3.5-3.5"/>',
+rot:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',
+pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+sync:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+check:'<path d="m5 12 5 5 9-10"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+msg:'<path d="M4 5h16v11H8l-4 4z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+dl:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+arrow:'<path d="M4 20 20 4M20 4h-7M20 4v7"/>',
+rect:'<rect x="4" y="6" width="16" height="12" rx="1" stroke-dasharray="3 2"/>',
+angle:'<path d="M4 20h16M4 20 15 6"/><path d="M10 20a6 6 0 0 0-2-4.5"/>',
+text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><rect x="4" y="4" width="12" height="12" rx="2"/>',
+draw:'<path d="M4 20 15 9l3 3L7 20H4zM14 6l3-3 4 4-3 3"/>',
+open:'<path d="M4 20V4M20 20V4M4 20h3M17 20h3M4 4h16" />',
+folder:'<path d="M3 6h7l2 2h9v11H3z"/>',
+bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10h7v4H6z"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+img:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',
+dev:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+archive:'<path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+tmpl:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
+money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+log:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'
+};
+const I=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,8);
+const AR=n=>n; // numerals kept western for measurements
+
+// ---------- data ----------
+const D={E:[1,0],S:[0,1],W:[-1,0],N:[0,-1]};
+const PRESET={
+ rect:[['E',4.2],['S',3.6],['W',4.2],['N',3.6]],
+ L:[['E',5],['S',2],['W',2],['S',2.2],['W',3],['N',4.2]],
+ U:[['E',6],['S',4],['W',2],['N',2],['W',2],['S',2],['W',2],['N',4]],
+ T:[['E',6],['S',1.5],['W',2],['S',2.5],['W',2],['N',2.5],['W',2],['N',1.5]]
+};
+const mkRoom=(name,preset,h=2.9,ops=[],lens)=>({id:uid(),name,height:h,thick:.2,walls:PRESET[preset].map(([d,l],i)=>({d,l:lens?lens[i]:l,src:'ble'})),openings:ops.map(o=>({id:uid(),...o})),pos:{x:0,y:0}});
+
+const S={
+ surface:'app',
+ set:{units:'m',dec:2,theme:'auto',lang:'ar',autofill:true},
+ user:{name:'سارة القحطاني',role:'مهندسة ميدانية',email:'sara@example.com'},
+ projects:[],
+ readings:[],
+ devices:[
+  {id:'d1',model:'Leica DISTO D2',sn:'D2-48120',mine:true,state:'off',bat:82,last:null},
+  {id:'d2',model:'Hilti PD-E',sn:'PDE-11930',mine:true,state:'off',bat:64,last:null},
+  {id:'d3',model:'Stabila LD 520',sn:'LD5-70221',mine:false,state:'off',bat:null,last:null},
+  {id:'d4',model:'Leica DISTO X3',sn:'X3-90443',mine:false,state:'off',bat:null,last:null}
+ ],
+ notifs:[
+  {t:'مهمة جديدة: زيارة موقع «برج النخيل — الدور 12» يوم الثلاثاء 9:30 ص',at:'منذ ساعتين',r:false},
+  {t:'علّق المشرف على «فيلا الياسمين / المجلس»: تحقق من طول الجدار 3',at:'أمس',r:true}
+ ],
+ tasks:[
+  {id:'t1',title:'زيارة موقع وقياس الشقق النموذجية',proj:'برج النخيل — الدور 12',when:'الثلاثاء 15 ديسمبر، 9:30 ص',addr:'جدة، حي الشاطئ',by:'م. فيصل الدوسري',done:false},
+  {id:'t2',title:'إعادة قياس غرفة المطبخ بعد الهدم',proj:'مستودع الريان',when:'الخميس 17 ديسمبر، 1:00 م',addr:'الدمام، حي الريان',by:'م. فيصل الدوسري',done:false},
+  {id:'t3',title:'تصوير وتوثيق الواجهات',proj:'فيلا الياسمين',when:'الأحد 13 ديسمبر، 8:00 ص',addr:'الرياض، حي الياسمين',by:'م. فيصل الدوسري',done:true}
+ ],
+ comments:[],
+ audit:[
+  ['فيصل الدوسري','اعتمد مخطط «مكتب المروج / الاستقبال»','10:42 ص','Chrome · ويب'],
+  ['ريم العنزي','عطّلت حساب «ماجد الشهري»','9:15 ص','Safari · ويب'],
+  ['سارة القحطاني','صدّرت تقرير PDF لـ «فيلا الياسمين»','أمس 6:20 م','iPhone 15 · التطبيق'],
+  ['النظام','أوقف دعم الموديل «Bosch GLM 50 C» (إعداد عن بُعد)','أمس 2:03 م','—'],
+  ['ريم العنزي','أنشأت فريق «المنطقة الشرقية»','أمس 11:30 ص','Chrome · ويب']
+ ],
+ shares:[{id:'s1',proj:'p3',token:'k7Q2xa',perm:'عرض وتنزيل',exp:'2027-01-10',pw:true,views:6}]
+};
+
+function seed(){
+ const r1=mkRoom('المجلس','rect',3.1,[{w:0,type:'window',off:1.4,wd:1.4,ht:1.4},{w:2,type:'door',off:2.9,wd:1.0,ht:2.2}],[5.6,4.4,5.6,4.4]);
+ const r2=mkRoom('الصالة','L',3.1,[{w:3,type:'opening',off:.4,wd:1.2,ht:2.4},{w:0,type:'window',off:1.6,wd:1.8,ht:1.4}]);
+ const r3=mkRoom('المطبخ','rect',3.1,[{w:1,type:'window',off:.98,wd:1.04,ht:1.2},{w:3,type:'door',off:.5,wd:.9,ht:2.1}],[3.2,3.0,3.2,3.0]);
+ const r4=mkRoom('غرفة النوم الرئيسية','rect',3.0,[{w:0,type:'window',off:1.2,wd:1.6,ht:1.4},{w:2,type:'door',off:.4,wd:.9,ht:2.1}],[4.6,4.0,4.6,4.0]);
+ const r5=mkRoom('غرفة نوم 2','rect',3.0,[{w:0,type:'window',off:1,wd:1.2,ht:1.4}],[3.8,3.6,3.8,3.6]);
+ r1.pos={x:0,y:0};r2.pos={x:5.6,y:0};r3.pos={x:0,y:4.4};r4.pos={x:0,y:0};r5.pos={x:4.6,y:0};
+ const o1=mkRoom('شقة نموذج A — صالة','U',2.8);
+ const o2=mkRoom('شقة نموذج A — غرفة','rect',2.8,[{w:0,type:'window',off:.9,wd:1.2,ht:1.3}],[3.4,3.3,3.4,3.3]);o2.pos={x:6,y:0};
+ const m1=mkRoom('الاستقبال','T',3.4,[{w:0,type:'door',off:2.4,wd:1.2,ht:2.3}]);
+ const m2=mkRoom('غرفة الاجتماعات','rect',3.4,[{w:1,type:'window',off:.6,wd:2.4,ht:1.6}],[6,3.6,6,3.6]);m2.pos={x:6,y:0};
+ const w1=mkRoom('المستودع الرئيسي','rect',6.5,[{w:2,type:'opening',off:3,wd:4,ht:4.5}],[18,12,18,12]);
+ S.projects=[
+  {id:'p1',name:'فيلا الياسمين',client:'م. خالد العتيبي',addr:'الرياض، حي الياسمين، شارع الأمير سعود',date:'10 ديسمبر 2026',status:'draft',sync:'synced',eng:['سارة القحطاني'],tone:'laser',ws:[{id:uid(),name:'الطابق الأرضي',rooms:[r1,r2,r3]},{id:uid(),name:'الطابق الأول',rooms:[r4,r5]}],photos:[{id:'ph1',name:'المجلس — الواجهة الشمالية',ann:[{t:'arrow',x1:70,y1:212,x2:290,y2:212,c:'#C8341B',v:'5.60 م'},{t:'rect',x1:126,y1:70,x2:226,y2:150,c:'#1D6670',v:'1.68 م²'}]},{id:'ph2',name:'الصالة — الفتحة',ann:[]}],docs:['عقد العمل.pdf','مخطط معماري قديم.dwg'],notes:'العميل يرغب بقياس كامل للطابقين قبل أعمال التشطيب.'},
+  {id:'p2',name:'برج النخيل — الدور 12',client:'شركة نخيل للتطوير',addr:'جدة، حي الشاطئ، طريق الكورنيش',date:'8 ديسمبر 2026',status:'returned',sync:'pending',eng:['سارة القحطاني','عمر الحربي'],tone:'teal',ws:[{id:uid(),name:'الشقق النموذجية',rooms:[o1,o2]}],photos:[],docs:[],notes:'',reason:'طول الجدار 5 في الصالة لا يطابق المخطط المعماري، يرجى إعادة القياس.'},
+  {id:'p3',name:'مكتب المروج',client:'مكتب الرؤية للمحاماة',addr:'الرياض، حي المروج',date:'2 ديسمبر 2026',status:'approved',sync:'synced',eng:['عمر الحربي'],tone:'char',ws:[{id:uid(),name:'الدور الأرضي',rooms:[m1,m2]}],photos:[{id:'ph3',name:'الاستقبال',ann:[]}],docs:['التقرير النهائي.pdf'],notes:''},
+  {id:'p4',name:'مستودع الريان',client:'مؤسسة الريان اللوجستية',addr:'الدمام، حي الريان الصناعي',date:'28 نوفمبر 2026',status:'review',sync:'conflict',eng:['سارة القحطاني'],tone:'warn',ws:[{id:uid(),name:'المبنى A',rooms:[w1]}],photos:[],docs:[],notes:''}
+ ];
+ S.comments=[{pid:'p1',room:r1.id,wall:2,by:'فيصل الدوسري',text:'تحقق من طول الجدار 3، يبدو أقصر من المخطط المعماري بـ 4 سم.',at:'أمس'}];
+}
+seed();
+
+// ---------- geometry ----------
+function geo(room){
+ let x=0,y=0;const pts=[[0,0]];
+ for(const w of room.walls){const v=D[w.d];x+=v[0]*w.l;y+=v[1]*w.l;pts.push([x,y]);}
+ const gap=[x,y],closed=Math.abs(x)<.005&&Math.abs(y)<.005;
+ let a=0;for(let i=0;i<room.walls.length;i++){const[p,q]=[pts[i],pts[i+1]];a+=p[0]*q[1]-q[0]*p[1];}
+ const area=Math.abs(a)/2,per=room.walls.reduce((s,w)=>s+w.l,0);
+ const gross=per*room.height,opA=room.openings.reduce((s,o)=>s+o.wd*o.ht,0);
+ return{pts,closed,gap,area,per,gross,opA,net:gross-opA,vol:area*room.height};
+}
+const U=()=>S.set.units;
+const fL=v=>(U()==='ft'?(v*3.28084).toFixed(S.set.dec)+' ft':v.toFixed(S.set.dec)+' م');
+const fN=v=>(U()==='ft'?(v*3.28084):v).toFixed(S.set.dec);
+const fA=v=>(U()==='ft'?(v*10.7639).toFixed(1)+' ft²':v.toFixed(2)+' م²');
+const fV=v=>(U()==='ft'?(v*35.3147).toFixed(1)+' ft³':v.toFixed(2)+' م³');
+const toM=v=>U()==='ft'?v/3.28084:v;
+
+function fixClosure(room){
+ const g=geo(room);let[dx,dy]=g.gap;
+ for(let i=room.walls.length-1;i>=0&&Math.abs(dx)>.004;i--){const w=room.walls[i];if(w.d==='E'||w.d==='W'){const s=w.d==='E'?1:-1;const nl=w.l-s*dx;if(nl>.05){w.l=+nl.toFixed(3);dx=0;}}}
+ for(let i=room.walls.length-1;i>=0&&Math.abs(dy)>.004;i--){const w=room.walls[i];if(w.d==='S'||w.d==='N'){const s=w.d==='S'?1:-1;const nl=w.l-s*dy;if(nl>.05){w.l=+nl.toFixed(3);dy=0;}}}
+}
+
+// room svg. opts: w,h,sel,labels,stroke,fill,hit,comments,zoom,mono
+function roomSVG(room,o={}){
+ const W=o.w||340,H=o.h||260,g=geo(room),pts=g.pts;
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+ const pad=o.labels?44:10;
+ const sc=Math.min((W-pad*2)/Math.max(maxx-minx,.5),(H-pad*2)/Math.max(maxy-miny,.5))*(o.zoom||1);
+ const ox=(W-(maxx-minx)*sc)/2-minx*sc+(o.pan?o.pan[0]:0),oy=(H-(maxy-miny)*sc)/2-miny*sc+(o.pan?o.pan[1]:0);
+ const T=p=>[ox+p[0]*sc,oy+p[1]*sc];
+ const stroke=o.stroke||'var(--ink)',bg=o.bg||'var(--card)';
+ const tw=Math.min(10,Math.max(2.5,room.thick*sc));
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:${H}px" role="img" aria-label="مخطط ${esc(room.name)}">`;
+ if(o.grid){const st=sc*.5;if(st>6){s+=`<defs><pattern id="gr" width="${st}" height="${st}" patternUnits="userSpaceOnUse" x="${ox}" y="${oy}"><path d="M${st} 0H0V${st}" fill="none" stroke="var(--line)" stroke-width=".8"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#gr)"/>`;}}
+ const poly=pts.slice(0,room.walls.length+ (g.closed?0:1)).map(p=>T(p).join(',')).join(' ');
+ s+=`<polygon points="${poly}" fill="${o.fill||'var(--laser-t)'}" opacity="${o.fill?1:.55}"/>`;
+ // walls
+ room.walls.forEach((w,i)=>{const a=T(pts[i]),b=T(pts[i+1]);const sel=o.sel===i;
+  s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${sel?'var(--laser)':stroke}" stroke-width="${tw}" stroke-linecap="square"/>`;});
+ if(!g.closed){const a=T(pts[pts.length-1]),b=T(pts[0]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4"/>`;}
+ // openings
+ room.openings.forEach(op=>{const w=room.walls[op.w];if(!w)return;const v=D[w.d],p=pts[op.w];
+  const a=T([p[0]+v[0]*op.off,p[1]+v[1]*op.off]),b=T([p[0]+v[0]*(op.off+op.wd),p[1]+v[1]*(op.off+op.wd)]);
+  const nIn=[-v[1],v[0]]; // inward normal (clockwise)
+  s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${bg}" stroke-width="${tw+2}"/>`;
+  if(op.type==='window'){const k=tw/3;s+=`<line x1="${a[0]+nIn[0]*k}" y1="${a[1]+nIn[1]*k}" x2="${b[0]+nIn[0]*k}" y2="${b[1]+nIn[1]*k}" stroke="var(--teal)" stroke-width="1.6"/><line x1="${a[0]-nIn[0]*k}" y1="${a[1]-nIn[1]*k}" x2="${b[0]-nIn[0]*k}" y2="${b[1]-nIn[1]*k}" stroke="var(--teal)" stroke-width="1.6"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--teal)" stroke-width="1"/>`;}
+  else if(op.type==='door'){const L=op.wd*sc;const c=[a[0]+nIn[0]*L,a[1]+nIn[1]*L];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="${stroke}" stroke-width="1.6"/><path d="M${c[0]} ${c[1]} A${L} ${L} 0 0 ${'1'} ${b[0]} ${b[1]}" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3"/>`;}
+  else{s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${stroke}" stroke-width="1" stroke-dasharray="2 3"/>`;}
+ });
+ // labels
+ if(o.labels){room.walls.forEach((w,i)=>{const v=D[w.d],nOut=[v[1],-v[0]];const a=T(pts[i]),b=T(pts[i+1]);const off=tw/2+12;
+  const m=[(a[0]+b[0])/2+nOut[0]*off,(a[1]+b[1])/2+nOut[1]*off];const vert=w.d==='N'||w.d==='S';
+  const sel=o.sel===i;
+  s+=`<g ${o.hit?`data-wall="${i}" style="cursor:pointer"`:''}><rect x="${m[0]-(vert?13:30)}" y="${m[1]-(vert?30:10)}" width="${vert?26:60}" height="${vert?60:20}" rx="6" fill="${sel?'var(--laser)':'var(--bg)'}" stroke="${sel?'none':'var(--line)'}"/><text x="${m[0]}" y="${m[1]+4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${sel?'var(--on-laser)':'var(--ink)'}" ${vert?`transform="rotate(-90 ${m[0]} ${m[1]})"`:''} style="direction:ltr">${fN(w.l)}</text></g>`;
+  // segments
+  const ops=room.openings.filter(q=>q.w===i).sort((p,q)=>p.off-q.off);
+  if(ops.length&&sc>30){let segs=[],cur=0;ops.forEach(q=>{segs.push(q.off-cur,q.wd);cur=q.off+q.wd;});segs.push(w.l-cur);
+   const mi=[(a[0]+b[0])/2-nOut[0]*(tw/2+11),(a[1]+b[1])/2-nOut[1]*(tw/2+11)];
+   s+=`<text x="${mi[0]}" y="${mi[1]+4}" text-anchor="middle" font-size="9.5" fill="var(--mute)" ${vert?`transform="rotate(-90 ${mi[0]} ${mi[1]})"`:''} style="direction:ltr">${segs.map(x=>fN(Math.max(0,x))).join(' / ')}</text>`;}
+  // hit
+  if(o.hit)s+=`<line data-wall="${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="transparent" stroke-width="26" style="cursor:pointer"/>`;
+  // comments
+  if(o.comments){const cs=o.comments.filter(c=>c.wall===i);if(cs.length){s+=`<g><circle cx="${m[0]+nOut[0]*22}" cy="${m[1]+nOut[1]*22}" r="10" fill="var(--warn)"/><text x="${m[0]+nOut[0]*22}" y="${m[1]+nOut[1]*22+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">${cs.length}</text></g>`;}}
+ });
+ if(g.closed){const cx=pts.slice(0,-1).reduce((s,p)=>s+p[0],0)/room.walls.length,cy=pts.slice(0,-1).reduce((s,p)=>s+p[1],0)/room.walls.length;const c=T([cx,cy]);s+=`<text x="${c[0]}" y="${c[1]}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(room.name)}</text><text x="${c[0]}" y="${c[1]+16}" text-anchor="middle" font-size="11" fill="var(--mute)" style="direction:ltr">${fA(g.area)}</text>`;}}
+ s+='</svg>';return s;
+}
+// floor plan of a workspace
+function floorSVG(ws,o={}){
+ const W=o.w||340,H=o.h||170;let all=[];
+ ws.rooms.forEach(r=>geo(r).pts.forEach(p=>all.push([p[0]+r.pos.x,p[1]+r.pos.y])));
+ if(!all.length)return'';
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);const minx=Math.min(...xs),miny=Math.min(...ys),maxx=Math.max(...xs),maxy=Math.max(...ys);
+ const pad=o.pad??12,sc=Math.min((W-pad*2)/(maxx-minx||1),(H-pad*2)/(maxy-miny||1));
+ const ox=(W-(maxx-minx)*sc)/2-minx*sc,oy=(H-(maxy-miny)*sc)/2-miny*sc;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid ${o.slice?'slice':'meet'}" ${o.style?`style="${o.style}"`:''} aria-hidden="true">`;
+ ws.rooms.forEach(r=>{const pts=geo(r).pts.slice(0,r.walls.length).map(p=>[(p[0]+r.pos.x)*sc+ox,(p[1]+r.pos.y)*sc+oy]);
+  s+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${o.fill||'var(--laser-t)'}" stroke="${o.stroke||'var(--ink)'}" stroke-width="${o.sw||2}" stroke-linejoin="round"/>`;
+  if(o.names){const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length;s+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" fill="var(--ink)">${esc(r.name)}</text>`;}
+ });
+ return s+'</svg>';
+}
+const TONES={laser:['#C8341B','#F6C8BC'],teal:['#1D6670','#BFE0E3'],char:['#22272B','#9AA3AA'],warn:['#8A5200','#F3D39A']};
+function cover(p){const[bg,ln]=TONES[p.tone];const ws=p.ws[0];
+ return `<div style="position:absolute;inset:0;background:${bg}">${ws?floorSVG(ws,{w:360,h:112,pad:18,fill:'transparent',stroke:ln,sw:2.2}):''}</div>`;}
+const STATUS={draft:'مسودة',review:'بانتظار المراجعة',returned:'أُعيد للتعديل',approved:'معتمد'};
+const SYNC={synced:['متزامن','var(--ok)'],pending:['بانتظار المزامنة','var(--warn)'],conflict:['تعارض','var(--laser)']};
+const badge=st=>`<span class="badge b-${st}">${STATUS[st]}</span>`;
+const syncB=sy=>`<span class="row mu" style="gap:5px;font-size:12px"><i class="dot" style="background:${SYNC[sy][1]}"></i>${SYNC[sy][0]}</span>`;
+const proj=id=>S.projects.find(p=>p.id===id);
+const findRoom=(id)=>{for(const p of S.projects)for(const w of p.ws)for(const r of w.rooms)if(r.id===id)return{p,w,r};return{};};
+const roomCount=p=>p.ws.reduce((s,w)=>s+w.rooms.length,0);
+const projArea=p=>p.ws.reduce((s,w)=>s+w.rooms.reduce((a,r)=>a+geo(r).area,0),0);
+
+// ================= ENGINEER APP =================
+const A={screen:'login',stack:[],pid:null,rid:null,phid:null,filter:'all',q:'',sheet:null,toast:null,ed:{sel:0,tab:'walls',zoom:1,hist:[],fut:[],draw:null},otp:false,selMeas:[],tool:'arrow',color:'#C8341B',navTab:'projects',scanning:false,exp:{scope:'project',fmt:'pdf'}};
+const connected=()=>S.devices.find(d=>d.state==='on');
+
+function go(screen,extra={}){A.stack.push({screen:A.screen,pid:A.pid,rid:A.rid,phid:A.phid});A.screen=screen;Object.assign(A,extra);A.sheet=null;renderApp(true);}
+function back(){const s=A.stack.pop();if(s){Object.assign(A,s);}A.sheet=null;renderApp(true);}
+function tab(t){A.stack=[];A.navTab=t;A.screen={projects:'projects',tasks:'tasks',meas:'meas',bt:'bt',set:'settings'}[t];A.sheet=null;renderApp(true);}
+let toastT;function toast(m){A.toast=m;renderApp();clearTimeout(toastT);toastT=setTimeout(()=>{A.toast=null;renderApp();},2600);}
+
+const hdr=(title,sub,right='',noBack)=>`<div class="ah">${noBack?'':`<button class="ib" data-a="back" aria-label="رجوع">${I('back')}</button>`}<h3>${title}${sub?`<small>${sub}</small>`:''}</h3>${right}</div>`;
+
+const SCR={};
+SCR.login=()=>`<div style="padding:30px 22px;display:flex;flex-direction:column;min-height:100%">
+ <svg viewBox="0 0 40 40" width="64" height="64"><rect width="40" height="40" rx="11" fill="var(--laser)"/><path d="M9 29V11h22" fill="none" stroke="var(--on-laser)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="28" r="3.6" fill="var(--on-laser)"/><path d="M9 29l18.5-.8" stroke="var(--on-laser)" stroke-width="1.6" stroke-dasharray="2 2.4"/></svg>
+ <h2 style="font-size:30px;line-height:1.1;margin:22px 0 6px">القياس الذكي</h2>
+ <p class="mu" style="font-size:15px;margin:0 0 26px">قِس الغرف بجهاز الليزر، وارسم المخطط، وسلّم التقرير من الموقع.</p>
+ ${!A.otp?`<div class="fld"><label for="ph">رقم الجوال أو البريد</label><input id="ph" class="ltr" value="+966 55 120 4471" inputmode="tel"></div>
+ <button class="btn w" data-a="otp">إرسال رمز التحقق</button>
+ <p class="mu" style="text-align:center;margin-top:14px">الحسابات بدعوة من الإدارة أو المشرف</p>`
+ :`<div class="fld"><label>أدخل الرمز المرسل إلى ‎+966 55 120 4471</label>
+ <div class="row ltr" style="gap:8px;justify-content:center">${[4,8,1,9].map(n=>`<input value="${n}" maxlength="1" style="width:54px;height:58px;text-align:center;font-size:24px;border-radius:12px;border:1px solid var(--line);background:var(--card)">`).join('')}</div></div>
+ <button class="btn w" data-a="login">تحقق ودخول</button>
+ <button class="btn g w" style="margin-top:8px" data-a="otpback">تغيير الرقم</button>`}
+ <div class="sp"></div>
+ <div class="row" style="justify-content:center;gap:16px;font-size:13px"><button class="mu" data-a="forgot">نسيت كلمة المرور؟</button><span class="mu">·</span><button class="mu" data-a="lang">English</button></div>
+</div>`;
+
+SCR.projects=()=>{
+ const q=A.q.trim();
+ let list=S.projects.filter(p=>A.filter==='all'||p.status===A.filter||(A.filter==='archived'&&p.archived));
+ if(A.filter!=='archived')list=list.filter(p=>!p.archived);
+ if(q)list=list.filter(p=>(p.name+p.client+p.date).includes(q));
+ const unread=S.notifs.filter(n=>!n.r).length;
+ return `${hdr('المشاريع ومساحات العمل',`مرحبًا ${S.user.name.split(' ')[0]}`,`<button class="ib" data-go="notifs" aria-label="الإشعارات" style="position:relative">${I('bell')}${unread?`<i class="dot" style="position:absolute;top:9px;right:9px;background:var(--laser)"></i>`:''}</button>`,true)}
+ <div class="search">${I('search','ic sm')}<input id="q" placeholder="ابحث بالاسم أو العميل أو التاريخ" value="${esc(A.q)}"></div>
+ <div class="chips">${[['all','الكل'],['draft','مسودة'],['review','بانتظار المراجعة'],['returned','أُعيد للتعديل'],['approved','معتمد'],['archived','الأرشيف']].map(([k,l])=>`<button class="chip" aria-pressed="${A.filter===k}" data-filter="${k}">${l}</button>`).join('')}</div>
+ <div class="pad">${list.map(p=>`<button class="pc" data-pid="${p.id}"><div class="cv">${cover(p)}</div><div class="meta"><div class="row"><b>${esc(p.name)}</b><span class="sp"></span>${badge(p.status)}</div>
+ <div class="mu">${esc(p.client)} · ${p.date}</div><div class="row" style="margin-top:6px"><span class="mu">${roomCount(p)} غرف · ${p.photos.length} صور · ${p.docs.length} مستندات</span><span class="sp"></span>${syncB(p.sync)}</div></div></button>`).join('')||`<p class="mu" style="text-align:center;padding:30px 0">لا توجد مشاريع مطابقة</p>`}
+ <button class="li" data-a="other">${I('folder')}<span class="sp">أخرى — عناصر غير مصنّفة</span><span class="mu">3</span></button><div style="height:90px"></div></div>
+ <button class="fab" data-a="newproj" aria-label="مشروع جديد">${I('plus')}</button>`;
+};
+
+SCR.project=()=>{const p=proj(A.pid);
+ return `${hdr(esc(p.name),esc(p.client),`<button class="ib" data-a="projmenu" aria-label="خيارات">${I('list')}</button>`)}
+ <div class="pad">
+ ${p.status==='returned'?`<div class="warnbox" style="background:var(--laser-t);color:var(--laser)">${I('msg','ic sm')}<span><b>أُعيد للتعديل:</b> ${esc(p.reason||'')}</span></div>`:''}
+ ${p.sync==='conflict'?`<div class="warnbox">${I('sync','ic sm')}<span class="sp">تعارض مزامنة: نسخة الخادم أحدث في غرفة واحدة.</span><button class="chip" data-a="resolve">حلّ</button></div>`:''}
+ <div class="row" style="gap:6px;margin-bottom:12px">${badge(p.status)}<span class="sp"></span>${syncB(p.sync)}</div>
+ <div class="row mu" style="gap:6px;margin-bottom:12px">${I('pin','ic sm')}<span class="sp">${esc(p.addr)}</span><button class="chip" data-a="map">الخريطة</button></div>
+ <div class="stats" style="margin-bottom:12px"><div><small>الغرف</small><b>${roomCount(p)}</b></div><div><small>المساحة الكلية</small><b>${fA(projArea(p))}</b></div><div><small>الصور</small><b>${p.photos.length}</b></div></div>
+ ${p.ws.map(w=>`<div class="row sec" style="margin-top:6px"><span class="sp">${esc(w.name)} · ${w.rooms.length} غرف</span><button class="chip" data-addroom="${w.id}">+ غرفة</button></div>
+  <div class="card" style="padding:6px;margin-bottom:8px">${floorSVG(w,{w:340,h:150,names:true})}</div>
+  ${w.rooms.map(r=>{const g=geo(r);const cs=S.comments.filter(c=>c.room===r.id).length;return `<button class="li" data-rid="${r.id}"><span style="width:52px;flex:none">${roomSVG(r,{w:52,h:40,stroke:'var(--ink)'})}</span><span class="sp"><b style="font-weight:600">${esc(r.name)}</b><br><span class="mu ltr">${fA(g.area)} · h ${fN(r.height)}</span></span>${cs?`<span class="badge b-review">${I('msg','ic sm')}${cs}</span>`:''}${g.closed?'':`<span class="badge b-returned">غير مغلق</span>`}</button>`;}).join('')}`).join('')}
+ <button class="li" data-a="addws" style="justify-content:center;color:var(--teal);font-weight:600">${I('plus','ic sm')} مساحة عمل جديدة (طابق / قسم)</button>
+ <div class="row sec"><span class="sp">الصور الموثّقة</span><button class="chip" data-a="addphoto">${'+ صورة'}</button></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${p.photos.map(ph=>`<button data-phid="${ph.id}" style="border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;position:relative">${photoArt(ph,true)}</button>`).join('')||`<p class="mu" style="grid-column:1/-1">لا صور بعد</p>`}</div>
+ <div class="sec">المستندات</div>
+ ${p.docs.map(d=>`<div class="li">${I('file','ic sm')}<span class="sp">${esc(d)}</span></div>`).join('')||'<p class="mu">لا مستندات</p>'}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 24px">
+  <button class="btn g" data-go="export">${I('file','ic sm')} تصدير ومشاركة</button>
+  <button class="btn" data-a="sendreview" ${p.status==='review'||p.status==='approved'?'disabled':''}>${I('check','ic sm')} إرسال للمراجعة</button>
+ </div></div>`;
+};
+
+function edRoom(){return findRoom(A.rid).r;}
+function snap(){const r=edRoom();A.ed.hist.push(JSON.stringify({walls:r.walls,openings:r.openings,height:r.height,thick:r.thick}));if(A.ed.hist.length>60)A.ed.hist.shift();A.ed.fut=[];}
+function restore(js){const r=edRoom();Object.assign(r,JSON.parse(js));}
+
+SCR.room=()=>{const{p,r}=findRoom(A.rid);const g=geo(r),e=A.ed;const dev=connected();
+ const cs=S.comments.filter(c=>c.room===r.id);
+ let panel='';
+ if(e.tab==='walls'){panel=r.walls.map((w,i)=>`<div class="wl ${e.sel===i?'sel':''}" data-selw="${i}"><span class="n">${i+1}</span><span class="sp">جدار ${i+1} <span class="mu">${{E:'→',S:'↓',W:'←',N:'↑'}[w.d]}</span> <span class="src ${w.src==='ble'?'':'m'}">${w.src==='ble'?'من الجهاز':'يدوي'}</span></span><input type="number" step="0.01" value="${fN(w.l)}" data-wl="${i}" aria-label="طول الجدار ${i+1}"></div>`).join('');}
+ else if(e.tab==='height'){panel=`<div class="fld"><label>ارتفاع الغرفة (${U()==='ft'?'ft':'م'})</label><input type="number" step="0.01" id="rh" value="${fN(r.height)}" class="ltr"></div>
+  <div class="fld"><label>سماكة الجدران (${U()==='ft'?'ft':'م'})</label><input type="number" step="0.01" id="rt" value="${fN(r.thick)}" class="ltr"></div>
+  <p class="mu">في هذا التبويب، القراءة التالية من الجهاز تُسند إلى الارتفاع.</p>`;}
+ else{const ops=r.openings.filter(o=>o.w===e.sel);
+  panel=`<div class="mu" style="margin-bottom:8px">الفتحات على <b>الجدار ${e.sel+1}</b> — اختر جدارًا من المخطط</div>
+  <div class="row" style="gap:6px;margin-bottom:10px">${[['door','باب','door'],['window','نافذة','win'],['opening','فتحة','open']].map(([t,l,ic])=>`<button class="btn g" style="flex:1;min-height:40px;padding:0 6px" data-addop="${t}">${I(ic,'ic sm')} ${l}</button>`).join('')}</div>
+  ${ops.map(o=>`<div class="card" style="padding:10px;margin-bottom:6px"><div class="row" style="margin-bottom:6px"><b class="sp">${{door:'باب',window:'نافذة',opening:'فتحة'}[o.type]}</b><button class="ib" style="width:34px;height:34px" data-delop="${o.id}" aria-label="حذف">${I('x','ic sm')}</button></div>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px">${[['off','الإزاحة'],['wd','العرض'],['ht','الارتفاع']].map(([k,l])=>`<label class="mu">${l}<input type="number" step="0.01" value="${fN(o[k])}" data-op="${o.id}" data-k="${k}" class="ltr" style="width:100%;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-size:16px"></label>`).join('')}</div></div>`).join('')||'<p class="mu">لا فتحات على هذا الجدار.</p>'}`;}
+ return `${hdr(esc(r.name),esc(p.name),`<button class="ib" data-a="roommenu" aria-label="خيارات الغرفة">${I('list')}</button>`)}
+ <div class="tabs3">${[['walls','الجدران','wall'],['height','الارتفاع','height'],['openings','الفتحات','door']].map(([k,l,ic])=>`<button aria-pressed="${e.tab===k}" data-tab="${k}">${I(ic,'ic sm')}${l}</button>`).join('')}</div>
+ <div class="canvas" id="cv">${roomSVG(r,{w:372,h:270,sel:e.tab!=='height'?e.sel:-1,labels:true,hit:true,grid:true,zoom:e.zoom,comments:cs})}
+  <div class="cvtools"><button data-a="zin" aria-label="تكبير">${I('zin','ic sm')}</button><button data-a="zout" aria-label="تصغير">${I('zout','ic sm')}</button><button data-a="rot" aria-label="تدوير">${I('rot','ic sm')}</button></div>
+  <div class="cvtools2"><button data-a="undo" aria-label="تراجع" ${e.hist.length?'':'disabled'}>${I('undo','ic sm')}</button><button data-a="redo" aria-label="إعادة" ${e.fut.length?'':'disabled'}>${I('redo','ic sm')}</button></div>
+ </div>
+ <div class="pad" style="padding-top:10px">
+  ${g.closed?'':`<div class="warnbox">${I('x','ic sm')}<span class="sp">الشكل غير مغلق: فرق ${fL(Math.hypot(...g.gap))}</span><button class="chip" data-a="fix">تصحيح مقترح</button></div>`}
+  ${cs.length?`<div class="warnbox">${I('msg','ic sm')}<span class="sp">${esc(cs[0].by)}: ${esc(cs[0].text)}</span></div>`:''}
+  <div class="stats" style="margin-bottom:10px"><div><small>مساحة الأرضية</small><b>${fA(g.area)}</b></div><div><small>المحيط</small><b>${fL(g.per)}</b></div><div><small>الحجم</small><b>${fV(g.vol)}</b></div><div><small>الارتفاع</small><b>${fL(r.height)}</b></div><div><small>الجدران الإجمالية</small><b>${fA(g.gross)}</b></div><div><small>الجدران الصافية</small><b>${fA(g.net)}</b></div></div>
+  ${panel}<div style="height:14px"></div>
+ </div>
+ <div style="position:sticky;bottom:0;z-index:4">
+ <div class="mbar">
+  <div class="row" style="margin-bottom:8px;font-size:13px"><span class="row sp" style="gap:6px">${I('bt','ic sm')}${dev?`<span>${esc(dev.model)}</span><span style="color:#8FD3A9">● متصل</span>`:`<button data-go="bt" style="color:#FFB4A3;text-decoration:underline">لا يوجد جهاز متصل — اربط جهازًا</button>`}</span>
+   <span class="row" style="gap:6px">تعبئة تلقائية<button class="sw" role="switch" aria-checked="${S.set.autofill}" data-a="autofill" aria-label="التعبئة التلقائية"></button></span></div>
+  <div class="row" style="gap:10px"><div class="rd sp">${S.readings.slice(0,8).map((m,i)=>`<button class="rdc ${i===0&&m.fresh?'new':''}" data-rd="${m.id}"><small>${m.time}</small>${fN(m.v)}</button>`).join('')||`<span style="color:#AEB4B9;font-size:13px">القراءات تظهر هنا فور الضغط على زر الجهاز. اضغط قراءة لإسنادها للعنصر المحدد.</span>`}</div>
+  <button class="trig" data-a="measure" ${dev?'':'disabled'} aria-label="قياس من الجهاز">${I('laser')}</button></div>
+ </div></div>`;
+};
+
+function photoArt(ph,thumb){
+ const ann=ph.ann.map(a=>annSVG(a)).join('');
+ return `<svg viewBox="0 0 360 260" width="100%" ${thumb?'style="height:100%" preserveAspectRatio="xMidYMid slice"':''} ${thumb?'':'id="phsvg"'} style="touch-action:none;${thumb?'height:100%':''}">
+ <rect width="360" height="260" fill="#D9D3C7"/><rect y="200" width="360" height="60" fill="#A89A86"/><path d="M0 200h360" stroke="#8C7F6C" stroke-width="3"/>
+ <rect x="120" y="62" width="112" height="94" fill="#9FC3CF" stroke="#F4F1EA" stroke-width="7"/><path d="M176 62v94M120 109h112" stroke="#F4F1EA" stroke-width="4"/>
+ <rect x="262" y="80" width="62" height="120" fill="#7A5C43"/><circle cx="272" cy="142" r="3" fill="#E2C28F"/>
+ <rect x="30" y="170" width="70" height="30" fill="#6E7F86" rx="3"/>
+ <path d="M0 0h360v14H0z" fill="#E9E4DA"/>
+ ${ann}</svg>`;
+}
+function annSVG(a){const c=a.c;
+ if(a.t==='arrow'){const mx=(a.x1+a.x2)/2,my=(a.y1+a.y2)/2;const ang=Math.atan2(a.y2-a.y1,a.x2-a.x1);const h=(x,y,d)=>`M${x} ${y}l${Math.cos(ang+d)*-10} ${Math.sin(ang+d)*-10}M${x} ${y}l${Math.cos(ang-d)*-10} ${Math.sin(ang-d)*-10}`;
+  return `<g><line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="${c}" stroke-width="3"/><path d="${h(a.x2,a.y2,.5)}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${a.x1} ${a.y1}l${Math.cos(ang+.5)*10} ${Math.sin(ang+.5)*10}M${a.x1} ${a.y1}l${Math.cos(ang-.5)*10} ${Math.sin(ang-.5)*10}" stroke="${c}" stroke-width="3"/><rect x="${mx-30}" y="${my-24}" width="60" height="20" rx="5" fill="${c}"/><text x="${mx}" y="${my-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" style="direction:ltr">${esc(a.v)}</text></g>`;}
+ if(a.t==='rect'){const x=Math.min(a.x1,a.x2),y=Math.min(a.y1,a.y2),w=Math.abs(a.x2-a.x1),h=Math.abs(a.y2-a.y1);return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="${x+w/2-32}" y="${y+h/2-10}" width="64" height="20" rx="5" fill="${c}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" style="direction:ltr">${esc(a.v)}</text></g>`;}
+ if(a.t==='angle')return `<g><path d="M${a.x1} ${a.y1}h50M${a.x1} ${a.y1}v-50" stroke="${c}" stroke-width="3" fill="none"/><path d="M${a.x1+22} ${a.y1}A22 22 0 0 0 ${a.x1} ${a.y1-22}" stroke="${c}" stroke-width="2" fill="none"/><text x="${a.x1+26}" y="${a.y1-22}" font-size="13" font-weight="700" fill="${c}" style="direction:ltr">${esc(a.v)}</text></g>`;
+ if(a.t==='text')return `<g><rect x="${a.x1-4}" y="${a.y1-16}" width="${a.v.length*8+10}" height="22" rx="5" fill="#fff" stroke="${c}" stroke-width="1.5"/><text x="${a.x1+1}" y="${a.y1}" font-size="13" font-weight="600" fill="${c}" text-anchor="start">${esc(a.v)}</text></g>`;
+ return '';}
+
+SCR.photo=()=>{const p=proj(A.pid),ph=p.photos.find(x=>x.id===A.phid);
+ return `${hdr(esc(ph.name),esc(p.name),`<button class="ib" data-a="phshare" aria-label="مشاركة">${I('share')}</button>`)}
+ <div class="canvas" style="padding:0">${photoArt(ph)}</div>
+ <div class="pad" style="padding-top:12px">
+  <div class="seg" style="margin-bottom:10px">${[['arrow','سهم','arrow'],['rect','مساحة','rect'],['angle','زاوية','angle'],['text','نص','text']].map(([k,l,ic])=>`<button aria-pressed="${A.tool===k}" data-tool="${k}" class="row" style="justify-content:center;gap:4px">${I(ic,'ic sm')}${l}</button>`).join('')}</div>
+  <div class="row" style="gap:8px;margin-bottom:10px"><span class="mu">اللون</span>${['#C8341B','#1D6670','#F2B33D','#22272B','#FFFFFF'].map(c=>`<button data-color="${c}" aria-label="لون" style="width:32px;height:32px;border-radius:50%;background:${c};border:${A.color===c?'3px solid var(--ink)':'1px solid var(--line)'}"></button>`).join('')}</div>
+  ${A.tool==='text'?`<div class="fld"><label for="anntxt">النص ثم اضغط على الصورة</label><input id="anntxt" value="تشقق في اللياسة"></div>`:''}
+  <p class="mu" style="margin:0 0 10px">${A.tool==='arrow'||A.tool==='rect'?'اسحب على الصورة لرسم العنصر. ':'اضغط على الصورة لوضع العنصر. '}${connected()&&S.readings[0]?`القيمة من آخر قراءة للجهاز: <b class="ltr">${fL(S.readings[0].v)}</b>`:'القيمة تُحسب تقديريًا، أو اربط الجهاز لإسنادها مباشرة.'}</p>
+  <div class="row" style="gap:8px;margin-bottom:20px"><button class="btn g" style="flex:1" data-a="annundo" ${ph.ann.length?'':'disabled'}>${I('undo','ic sm')} تراجع</button><button class="btn" style="flex:1" data-a="phsave">حفظ النسختين</button></div>
+ </div>`;
+};
+
+SCR.bt=()=>{const mine=S.devices.filter(d=>d.mine),oth=S.devices.filter(d=>!d.mine);
+ const card=d=>`<div class="li" style="align-items:flex-start"><span style="width:44px;height:44px;border-radius:12px;background:var(--sunk);display:grid;place-items:center;flex:none;color:${d.state==='on'?'var(--laser)':'var(--mute)'}">${I('laser')}</span>
+ <span class="sp"><b style="font-weight:600">${esc(d.model)}</b><br><span class="mu ltr">${esc(d.sn)}</span><br>
+ ${d.state==='on'?`<span class="row" style="gap:8px;font-size:12px;margin-top:2px"><span style="color:var(--ok)">● متصل</span>${d.bat!=null?`<span class="row mu" style="gap:3px">${I('bat','ic sm')}${d.bat}%</span>`:''}${d.last?`<span class="mu">آخر قراءة ${fL(d.last)}</span>`:''}</span>`:d.state==='ing'?`<span class="mu pulse" style="font-size:12px">جارٍ الاتصال…</span>`:`<span class="mu" style="font-size:12px">${d.mine?'غير متصل · سيُعاد الاتصال تلقائيًا':'جهاز قريب'}</span>`}</span>
+ <button class="btn ${d.state==='on'?'g':''}" style="min-height:38px;padding:0 12px;font-size:13px" data-conn="${d.id}">${d.state==='on'?'قطع':'اتصال'}</button></div>`;
+ return `${hdr('أجهزة البلوتوث','Bluetooth LE',`<button class="ib ${A.scanning?'on':''}" data-a="scan" aria-label="بحث">${I('sync')}</button>`,true)}
+ <div class="pad">${A.scanning?`<div class="warnbox" style="background:var(--teal-t);color:var(--teal)"><span class="pulse">●</span> جارٍ البحث عن الأجهزة القريبة…</div>`:''}
+ <div class="sec">أجهزتي</div>${mine.map(card).join('')}
+ <div class="sec">أجهزة أخرى</div>${oth.map(card).join('')}
+ <div class="card" style="margin:14px 0"><b>لا يوجد جهاز؟</b><p class="mu" style="margin:4px 0 0">يمكن إدخال كل القياسات يدويًا بنفس الواجهة. الموديلات المدعومة تُدار من لوحة الإدارة دون تحديث التطبيق.</p></div>
+ ${connected()?`<button class="btn w" data-a="measure" style="margin-bottom:24px">${I('laser','ic sm')} محاكاة ضغطة زر القياس</button>`:''}</div>`;
+};
+
+SCR.meas=()=>{const sel=A.selMeas;const vals=S.readings.filter(m=>sel.includes(m.id)).map(m=>m.v);
+ return `${hdr('قائمة القياسات',`${S.readings.length} قراءة`,'',true)}
+ <div class="pad">
+ ${sel.length>=2?`<div class="card" style="margin-bottom:10px;background:var(--char);color:#fff;border:0;color-scheme:dark"><div class="row" style="margin-bottom:8px"><b class="sp">عمليات حسابية (${sel.length} محدد)</b><button class="mu" data-a="clrsel" style="color:#ccc">إلغاء</button></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px;direction:ltr"><div>Σ ${fL(vals.reduce((a,b)=>a+b,0))}</div><div>− ${fL(vals.slice(1).reduce((a,b)=>a-b,vals[0]))}</div><div>× ${U()==='ft'?(vals.reduce((a,b)=>a*b*3.28084,1/3.28084)*3.28084).toFixed(2)+' ft²':vals.reduce((a,b)=>a*b,1).toFixed(2)+' م²'}</div></div></div>`:`<p class="mu" style="margin:0 0 10px">حدّد قراءتين أو أكثر للجمع والطرح والضرب.</p>`}
+ ${S.readings.map(m=>`<div class="li"><input type="checkbox" ${sel.includes(m.id)?'checked':''} data-ms="${m.id}" style="width:22px;height:22px;accent-color:var(--laser)" aria-label="تحديد">
+ <span class="sp"><b class="ltr" style="font-weight:600">${fL(m.v)}</b> <span class="tag">${m.type}</span><br><span class="mu">${esc(m.label||'بدون تسمية')} · ${m.time} · ${esc(m.dev)}</span></span>
+ <button class="ib" data-mdel="${m.id}" aria-label="حذف">${I('x','ic sm')}</button></div>`).join('')||`<div class="card" style="text-align:center"><p class="mu">لا قراءات بعد. اربط جهاز الليزر من تبويب «الأجهزة» واضغط زر القياس، أو أضف قياسًا يدويًا.</p></div>`}
+ <button class="btn g w" style="margin:10px 0 24px" data-a="manualm">${I('plus','ic sm')} قياس يدوي</button></div>`;
+};
+
+SCR.tasks=()=>`${hdr('المهام',`${S.tasks.filter(t=>!t.done).length} مهام قادمة`,'',true)}<div class="pad">
+ ${S.tasks.map(t=>`<div class="card" style="margin-bottom:10px;${t.done?'opacity:.6':''}"><div class="row"><b class="sp">${esc(t.title)}</b>${t.done?'<span class="badge b-approved">منجزة</span>':''}</div>
+ <div class="mu">${esc(t.proj)}</div><div class="row mu" style="gap:6px;margin-top:6px">${I('log','ic sm')}${t.when}</div><div class="row mu" style="gap:6px">${I('pin','ic sm')}${t.addr}</div>
+ <div class="mu" style="font-size:12px;margin-top:4px">أسندها: ${esc(t.by)}</div>
+ <div class="row" style="gap:8px;margin-top:10px"><button class="btn g" style="flex:1;min-height:40px" data-a="maps">${I('pin','ic sm')} فتح في الخرائط</button>${t.done?'':`<button class="btn" style="flex:1;min-height:40px" data-done="${t.id}">تمت</button>`}</div></div>`).join('')}</div>`;
+
+SCR.notifs=()=>`${hdr('الإشعارات')}<div class="pad">${S.notifs.map(n=>`<div class="li" style="align-items:flex-start">${I('bell','ic sm')}<span class="sp">${esc(n.t)}<br><span class="mu">${n.at}</span></span>${n.r?'':'<i class="dot" style="background:var(--laser);margin-top:8px"></i>'}</div>`).join('')}</div>`;
+
+SCR.export=()=>{const p=proj(A.pid);const r0=p.ws[0].rooms[0];const ex=A.exp;
+ return `${hdr('التصدير والمشاركة',esc(p.name))}<div class="pad">
+ <div class="seg" style="margin-bottom:10px">${[['project','المشروع كاملًا'],['room','غرفة واحدة']].map(([k,l])=>`<button aria-pressed="${ex.scope===k}" data-scope="${k}">${l}</button>`).join('')}</div>
+ <div class="seg" style="margin-bottom:12px">${[['pdf','PDF'],['xlsx','Excel'],['csv','CSV'],['dxf','DXF'],['png','PNG']].map(([k,l])=>`<button aria-pressed="${ex.fmt===k}" data-fmt="${k}">${l}</button>`).join('')}</div>
+ <div style="background:#fff;color:#16191C;border-radius:8px;padding:14px;box-shadow:0 6px 20px -8px rgba(0,0,0,.3);margin-bottom:12px;font-size:11px;color-scheme:light">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #C8341B;padding-bottom:6px;margin-bottom:8px"><b style="font-size:14px">تقرير القياس — ${esc(ex.scope==='room'?r0.name:p.name)}</b><span style="display:flex;gap:6px;align-items:center"><svg viewBox="0 0 40 40" width="22"><rect width="40" height="40" rx="10" fill="#C8341B"/><path d="M9 29V11h22" fill="none" stroke="#fff" stroke-width="3.4"/></svg>شعار شركتك</span></div>
+  <div style="color:#5B636A;margin-bottom:6px">${esc(p.client)} · ${esc(p.addr)} · 13 ديسمبر 2026</div>
+  <div style="--ink:#16191C;--bg:#fff;--card:#fff;--line:#ddd;--mute:#5B636A;--laser:#C8341B;--laser-t:#FBE5DF;--teal:#1D6670;--on-laser:#fff">${ex.scope==='room'?roomSVG(r0,{w:320,h:170,labels:true}):floorSVG(p.ws[0],{w:320,h:140,names:true})}</div>
+  <table style="font-size:10.5px;margin-top:6px"><tr><th style="font-size:10px;padding:4px">الغرفة</th><th style="font-size:10px;padding:4px">الأرضية</th><th style="font-size:10px;padding:4px">المحيط</th><th style="font-size:10px;padding:4px">جدران صافية</th></tr>
+  ${(ex.scope==='room'?[r0]:p.ws.flatMap(w=>w.rooms)).slice(0,5).map(r=>{const g=geo(r);return `<tr><td style="padding:4px">${esc(r.name)}</td><td style="padding:4px" class="ltr">${fA(g.area)}</td><td style="padding:4px" class="ltr">${fL(g.per)}</td><td style="padding:4px" class="ltr">${fA(g.net)}</td></tr>`;}).join('')}</table>
+  <div style="display:flex;justify-content:space-between;color:#888;margin-top:8px;font-size:9.5px"><span>القياس الذكي</span><span>صفحة 1 من ${ex.scope==='room'?2:4}</span></div>
+ </div>
+ <button class="btn w" data-a="doexport">${I('dl','ic sm')} تصدير ${ex.fmt.toUpperCase()}</button>
+ <div class="sec">المشاركة</div>
+ <button class="li" data-a="sharelink">${I('link','ic sm')}<span class="sp">رابط آمن لبوابة العميل<br><span class="mu">صلاحية العرض، ينتهي بعد 30 يومًا</span></span></button>
+ <button class="li" data-a="sharesys">${I('share','ic sm')}<span class="sp">مشاركة عبر تطبيقات الهاتف</span></button>
+ <button class="li" data-a="sendreview" ${p.status==='review'||p.status==='approved'?'disabled style="opacity:.5"':''}>${I('check','ic sm')}<span class="sp">إرسال للمشرف للمراجعة والاعتماد</span></button>
+ <div style="height:20px"></div></div>`;
+};
+
+SCR.settings=()=>{const st=S.set;
+ return `${hdr('الإعدادات','','',true)}<div class="pad">
+ <div class="li"><span class="av">${S.user.name[0]}</span><span class="sp"><b>${esc(S.user.name)}</b><br><span class="mu">${S.user.role} · ${S.user.email}</span></span><button class="chip" data-a="editprof">تعديل</button></div>
+ <div class="sec">العرض</div>
+ <div class="card"><div class="mu" style="margin-bottom:6px">المظهر — الوضع الداكن مفيد في المواقع المشمسة</div><div class="seg" style="margin-bottom:12px">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(([k,l])=>`<button aria-pressed="${st.theme===k}" data-theme="${k}">${l}</button>`).join('')}</div>
+ <div class="mu" style="margin-bottom:6px">اللغة</div><div class="seg">${[['ar','العربية'],['en','English']].map(([k,l])=>`<button aria-pressed="${st.lang===k}" data-lang="${k}">${l}</button>`).join('')}</div></div>
+ <div class="sec">القياس</div>
+ <div class="card"><div class="mu" style="margin-bottom:6px">الوحدات</div><div class="seg" style="margin-bottom:12px">${[['m','متري (م، م²، م³)'],['ft','إمبراطوري (ft)']].map(([k,l])=>`<button aria-pressed="${st.units===k}" data-units="${k}">${l}</button>`).join('')}</div>
+ <div class="mu" style="margin-bottom:6px">الدقة العشرية</div><div class="seg" style="margin-bottom:12px">${[1,2,3].map(k=>`<button aria-pressed="${st.dec===k}" data-dec="${k}" class="ltr">${(0).toFixed(k)}</button>`).join('')}</div>
+ <div class="row"><span class="sp">التعبئة التلقائية للجدران</span><button class="sw" role="switch" aria-checked="${st.autofill}" data-a="autofill" aria-label="التعبئة التلقائية"></button></div></div>
+ <div class="sec">الحساب</div>
+ <button class="li" data-go="notifs">${I('bell','ic sm')}<span class="sp">الإشعارات وسجلّها</span></button>
+ <button class="li" data-a="syncnow">${I('sync','ic sm')}<span class="sp">مزامنة الآن<br><span class="mu">آخر مزامنة قبل 4 دقائق · ${S.projects.filter(p=>p.sync!=='synced').length} مشاريع بانتظار</span></span></button>
+ <button class="li" data-a="pages">${I('file','ic sm')}<span class="sp">دليل الاستخدام · الشروط · الخصوصية</span></button>
+ <button class="li" data-a="logout" style="color:var(--laser)">${I('logout','ic sm')}<span class="sp">تسجيل الخروج</span></button>
+ <p class="mu" style="text-align:center;font-size:12px">الإصدار 1.0.0 (نموذج)</p></div>`;
+};
+
+// sheets
+const SH={};
+SH.newproj=()=>`<h4>مشروع جديد</h4>
+ <div class="fld"><label for="np-n">اسم المشروع</label><input id="np-n" value="شقة حي النرجس"></div>
+ <div class="fld"><label for="np-c">العميل</label><input id="np-c" value="أ. نورة السبيعي"></div>
+ <div class="fld"><label for="np-a">العنوان</label><input id="np-a" value="الرياض، حي النرجس"></div>
+ <div class="mapbox" style="margin-bottom:12px">${mapArt(120)}</div>
+ <div class="fld"><label>صورة الغلاف</label><div class="row" style="gap:8px">${Object.keys(TONES).map(t=>`<button data-tone="${t}" aria-label="لون الغلاف" style="width:44px;height:44px;border-radius:12px;background:${TONES[t][0]};border:${(A.ntone||'laser')===t?'3px solid var(--ink)':'0'}"></button>`).join('')}<button class="chip" data-a="coverphoto">${'من المعرض'}</button></div></div>
+ <div class="fld"><label for="np-x">ملاحظات</label><textarea id="np-x"></textarea></div>
+ <button class="btn w" data-a="createproj">إنشاء المشروع</button>`;
+SH.newroom=()=>`<h4>غرفة جديدة</h4><div class="fld"><label for="nr-n">اسم الغرفة</label><input id="nr-n" value="غرفة جديدة"></div>
+ <div class="mu" style="margin-bottom:8px">اختر شكلًا جاهزًا ثم عدّل الأطوال</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">${['rect','L','U','T'].map(k=>`<button data-preset="${k}" class="card" style="padding:6px;text-align:center">${roomSVG(mkRoom('', k),{w:70,h:56})}<span style="font-size:12px">${{rect:'مستطيل',L:'L',U:'U',T:'T'}[k]}</span></button>`).join('')}</div>
+ <button class="btn g w" data-a="freedraw">${I('draw','ic sm')} رسم بالإصبع على الشبكة</button>`;
+SH.projmenu=()=>`<h4>خيارات المشروع</h4>
+ <button class="li" data-a="dupproj">${I('dup','ic sm')}<span class="sp">نسخ المشروع كقالب</span></button>
+ <button class="li" data-a="archive">${I('archive','ic sm')}<span class="sp">${proj(A.pid).archived?'إلغاء الأرشفة':'أرشفة المشروع'}</span></button>
+ <button class="li" data-go="export">${I('file','ic sm')}<span class="sp">تصدير ومشاركة</span></button>
+ <button class="li" data-a="map">${I('pin','ic sm')}<span class="sp">الموقع على الخريطة</span></button>`;
+SH.roommenu=()=>`<h4>خيارات الغرفة</h4>
+ <button class="li" data-a="duproom">${I('dup','ic sm')}<span class="sp">تكرار غرفة متطابقة</span></button>
+ <button class="li" data-a="rename">${I('text','ic sm')}<span class="sp">إعادة التسمية</span></button>
+ <button class="li" data-a="preset-reset">${I('tmpl','ic sm')}<span class="sp">حفظ كقالب غرفة</span></button>
+ <button class="li" data-a="delroom" style="color:var(--laser)">${I('x','ic sm')}<span class="sp">حذف الغرفة</span></button>`;
+SH.map=()=>{const p=proj(A.pid);return `<h4>${esc(p.name)}</h4><div class="mapbox" style="margin-bottom:10px">${mapArt(220)}</div><p class="mu">${esc(p.addr)}</p><button class="btn w" data-a="maps">${I('pin','ic sm')} فتح في الخرائط</button>`;};
+SH.sharelink=()=>`<h4>رابط مشاركة للعميل</h4><div class="card ltr" style="margin-bottom:10px;font-size:14px">https://smart-measure.example/s/${A.lastTok}</div><p class="mu" style="margin-top:0">عنوان تجريبي. الصلاحية: عرض فقط · ينتهي 12 يناير 2027 · بكلمة مرور</p><button class="btn w" data-a="copylink">${I('copy','ic sm')} نسخ الرابط</button>`;
+SH.manualm=()=>`<h4>قياس يدوي</h4><div class="fld"><label for="mm-v">القيمة (${U()==='ft'?'ft':'م'})</label><input id="mm-v" type="number" step="0.01" value="2.45" class="ltr"></div>
+ <div class="fld"><label for="mm-t">النوع</label><select id="mm-t"><option>طول</option><option>مساحة</option><option>حجم</option><option>زاوية</option></select></div>
+ <div class="fld"><label for="mm-l">التسمية</label><input id="mm-l" value="عرض الممر"></div><button class="btn w" data-a="addmanual">إضافة</button>`;
+SH.rename=()=>`<h4>إعادة التسمية</h4><div class="fld"><input id="rn" value="${esc(edRoom().name)}"></div><button class="btn w" data-a="dorename">حفظ</button>`;
+SH.draw=()=>``;
+
+function mapArt(h){return `<svg viewBox="0 0 360 ${h}" width="100%" aria-label="خريطة"><rect width="360" height="${h}" fill="var(--sunk)"/>${[30,90,150,210,270,330].map(x=>`<path d="M${x} 0v${h}" stroke="var(--card)" stroke-width="${x===150?10:5}"/>`).join('')}${[20,60,100,140,180].filter(y=>y<h).map(y=>`<path d="M0 ${y}h360" stroke="var(--card)" stroke-width="${y===60?10:5}"/>`).join('')}<rect x="200" y="${h/2-30}" width="50" height="40" fill="var(--teal-t)"/><path d="M180 ${h/2-26}c0-11 18-11 18 0 0 8-9 18-9 18s-9-10-9-18z" fill="var(--laser)"/><circle cx="189" cy="${h/2-26}" r="3.5" fill="var(--card)"/></svg>`;}
+
+// free draw
+SCR.draw=()=>{const d=A.ed.draw;const sc=40,W=372,H=420,ox=60,oy=60;
+ let s=`<svg id="drawsvg" viewBox="0 0 ${W} ${H}" width="100%" style="touch-action:none;background:var(--card)"><defs><pattern id="g2" width="${sc/2}" height="${sc/2}" patternUnits="userSpaceOnUse" x="${ox}" y="${oy}"><path d="M${sc/2} 0H0V${sc/2}" fill="none" stroke="var(--line)"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#g2)"/>`;
+ const pts=[[0,0]];let x=0,y=0;d.walls.forEach(w=>{x+=D[w.d][0]*w.l;y+=D[w.d][1]*w.l;pts.push([x,y]);});
+ s+=`<polyline points="${pts.map(p=>[ox+p[0]*sc,oy+p[1]*sc].join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="miter"/>`;
+ d.walls.forEach((w,i)=>{const a=pts[i],b=pts[i+1];s+=`<text x="${ox+(a[0]+b[0])/2*sc}" y="${oy+(a[1]+b[1])/2*sc-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--laser)" style="direction:ltr">${w.l.toFixed(2)}</text>`;});
+ s+=`<circle cx="${ox}" cy="${oy}" r="8" fill="var(--laser)"/><circle cx="${ox+x*sc}" cy="${oy+y*sc}" r="6" fill="var(--teal)"/></svg>`;
+ return `${hdr('رسم بالإصبع','اضغط على الشبكة لإضافة جدار')}<div class="canvas">${s}</div>
+ <div class="pad" style="padding-top:12px"><p class="mu" style="margin-top:0">كل ضغطة تضيف جدارًا أفقيًا أو رأسيًا حتى النقطة المختارة (تُلتقط على شبكة 0.5 م). ستُعدَّل الأطوال لاحقًا من الجهاز.</p>
+ <div class="row" style="gap:8px"><button class="btn g" style="flex:1" data-a="drawundo" ${d.walls.length?'':'disabled'}>${I('undo','ic sm')} تراجع</button><button class="btn" style="flex:1" data-a="drawclose" ${d.walls.length>=2?'':'disabled'}>إغلاق الشكل وحفظ</button></div></div>`;
+};
+
+function renderApp(scrollTop){
+ const host=$('#phone');if(!host)return;
+ const ph=$('.ph');ph.className='ph '+(S.set.theme==='dark'?'dk':S.set.theme==='light'?'lt':'');
+ const body=$('#pbody');const st=body.scrollTop;
+ const showNav=['projects','tasks','meas','bt','settings'].includes(A.screen);
+ body.innerHTML=SCR[A.screen]();
+ $('#pnav').style.display=showNav?'':'none';
+ $('#pnav').innerHTML=[['projects','المشاريع','home'],['tasks','المهام','task'],['meas','القياسات','list'],['bt','الأجهزة','bt'],['set','الإعدادات','gear']].map(([k,l,ic])=>`<button data-nav="${k}" aria-current="${A.navTab===k}">${I(ic)}${l}</button>`).join('');
+ $('#psheet').innerHTML=A.sheet?`<div class="sheet-bg" data-a="closesheet"><div class="sheet" data-stop>${'<div class="grab"></div>'+SH[A.sheet]()}</div></div>`:'';
+ $('#ptoast').innerHTML=A.toast?`<div class="toast" role="status">${esc(A.toast)}</div>`:'';
+ body.scrollTop=scrollTop===true?0:st;
+ const dev=connected();$('#pbt').style.opacity=dev?1:.35;
+ renderFlow();
+}
+const FLOW=[['login','الدخول برمز OTP','بدعوة من الإدارة','user'],['projects','المشاريع ومساحات العمل','بحث، فرز، أرشفة، حالة المزامنة','home'],['project','تفاصيل المشروع','طوابق، غرف، صور، مستندات','folder'],['room','محرر الغرفة','جدران، ارتفاع، فتحات، حساب آلي','wall'],['bt','أجهزة البلوتوث','اتصال، بطارية، آخر قراءة','bt'],['photo','توثيق الصور','سهم، مساحة، زاوية، نص','cam'],['meas','قائمة القياسات','سجل وعمليات حسابية','list'],['export','التصدير والمشاركة','PDF، Excel، DXF، رابط آمن','file'],['tasks','المهام المُسندة','موعد وموقع وخرائط','task'],['settings','الإعدادات','داكن، لغة، وحدات، دقة','gear']];
+function renderFlow(){const f=$('#flow');if(!f)return;f.innerHTML=FLOW.map(([k,t,s,ic])=>`<button data-jump="${k}" aria-current="${A.screen===k}"><i>${I(ic,'ic sm')}</i><span><b>${t}</b><small>${s}</small></span></button>`).join('');}
+
+function jump(k){A.stack=[];A.sheet=null;
+ if(k==='login'){A.otp=false;A.screen='login';}
+ else{if(!A.pid)A.pid='p1';
+  if(k==='project'){A.pid=A.pid||'p1';A.stack=[{screen:'projects'}];}
+  if(k==='room'){A.pid='p1';A.rid=proj('p1').ws[0].rooms[0].id;A.ed={sel:0,tab:'walls',zoom:1,hist:[],fut:[]};A.stack=[{screen:'projects'},{screen:'project',pid:'p1'}];}
+  if(k==='photo'){A.pid='p1';A.phid='ph1';A.stack=[{screen:'projects'},{screen:'project',pid:'p1'}];}
+  if(k==='export'){A.pid=A.pid||'p1';A.stack=[{screen:'projects'},{screen:'project',pid:A.pid}];}
+  A.screen=k;A.navTab={projects:'projects',tasks:'tasks',meas:'meas',bt:'bt',settings:'set'}[k]||'projects';}
+ renderApp(true);}
+
+// measurement
+let mcount=0;
+function takeReading(v,src){
+ const dev=connected();const now=new Date();const time=now.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ if(v==null){let base=2+Math.random()*3;
+  if(A.screen==='room'){const r=edRoom();base=A.ed.tab==='height'?r.height:(r.walls[A.ed.sel]?.l||base);}
+  v=+(base+(Math.random()-.5)*.06).toFixed(3);}
+ S.readings.forEach(m=>m.fresh=false);
+ const m={id:'m'+(++mcount),v,time,dev:src||dev?.model||'يدوي',type:'طول',fresh:true,label:''};
+ S.readings.unshift(m);if(dev)dev.last=v;
+ if(A.screen==='room'&&S.set.autofill){assignReading(m,true);}
+ else if(A.screen!=='room')toast(`قراءة جديدة: ${fL(v)}`);
+ renderApp();
+}
+function assignReading(m,auto){const r=edRoom(),e=A.ed;snap();
+ if(e.tab==='height'){r.height=m.v;m.label=`${r.name} — الارتفاع`;toast(`أُسند ${fL(m.v)} إلى الارتفاع`);}
+ else{const w=r.walls[e.sel];if(!w)return;w.l=m.v;w.src='ble';m.label=`${r.name} — جدار ${e.sel+1}`;
+  if(auto){e.sel=(e.sel+1)%r.walls.length;}toast(`أُسند ${fL(m.v)} إلى الجدار ${r.walls.indexOf(w)+1}`);}
+ m.fresh=false;}
+
+// app events
+function appClick(ev){
+ const t=ev.target.closest('[data-a],[data-go],[data-pid],[data-rid],[data-nav],[data-filter],[data-tab],[data-selw],[data-wall],[data-conn],[data-rd],[data-addop],[data-delop],[data-tool],[data-color],[data-phid],[data-theme],[data-lang],[data-units],[data-dec],[data-done],[data-mdel],[data-scope],[data-fmt],[data-preset],[data-addroom],[data-tone],[data-jump]');
+ if(!t)return;const ds=t.dataset;
+ if(t.hasAttribute('data-stop')&&!ds.a)return;
+ if(ds.jump)return jump(ds.jump);
+ if(ds.nav)return tab(ds.nav);
+ if(ds.go){A.sheet=null;if(ds.go==='bt'){tab('bt');return;}return go(ds.go);}
+ if(ds.pid){return go('project',{pid:ds.pid});}
+ if(ds.rid){A.ed={sel:0,tab:'walls',zoom:1,hist:[],fut:[]};return go('room',{rid:ds.rid});}
+ if(ds.phid)return go('photo',{phid:ds.phid});
+ if(ds.filter){A.filter=ds.filter;return renderApp();}
+ if(ds.tab){A.ed.tab=ds.tab;return renderApp();}
+ if(ds.selw&&ev.target.tagName!=='INPUT'){A.ed.sel=+ds.selw;return renderApp();}
+ if(ds.wall!=null&&ds.wall!==''){A.ed.sel=+ds.wall;if(A.ed.tab==='height')A.ed.tab='walls';return renderApp();}
+ if(ds.conn){const d=S.devices.find(x=>x.id===ds.conn);
+  if(d.state==='on'){d.state='off';toast('تم قطع الاتصال');return;}
+  S.devices.forEach(x=>{if(x.state==='on')x.state='off';});d.state='ing';renderApp();
+  setTimeout(()=>{d.state='on';d.mine=true;if(d.bat==null)d.bat=91;toast(`تم الاتصال بـ ${d.model}`);},900);return;}
+ if(ds.rd){const m=S.readings.find(x=>x.id===ds.rd);assignReading(m,false);return renderApp();}
+ if(ds.addop){const r=edRoom(),w=r.walls[A.ed.sel];snap();const dft={door:[.9,2.1],window:[1.2,1.2],opening:[1,2.1]}[ds.addop];r.openings.push({id:uid(),w:A.ed.sel,type:ds.addop,off:+Math.max(0,(w.l-dft[0])/2).toFixed(2),wd:dft[0],ht:dft[1]});return renderApp();}
+ if(ds.delop){const r=edRoom();snap();r.openings=r.openings.filter(o=>o.id!==ds.delop);return renderApp();}
+ if(ds.tool){A.tool=ds.tool;return renderApp();}
+ if(ds.color){A.color=ds.color;return renderApp();}
+ if(ds.theme){S.set.theme=ds.theme;return renderApp();}
+ if(ds.lang){if(ds.lang==='en')toast('واجهة LTR الإنجليزية جزء من نطاق التصميم — النموذج بالعربية');return;}
+ if(ds.units){S.set.units=ds.units;return renderApp();}
+ if(ds.dec){S.set.dec=+ds.dec;return renderApp();}
+ if(ds.done){S.tasks.find(x=>x.id===ds.done).done=true;toast('تم تحديث المهمة وإشعار المشرف');return;}
+ if(ds.mdel){S.readings=S.readings.filter(m=>m.id!==ds.mdel);A.selMeas=A.selMeas.filter(x=>x!==ds.mdel);return renderApp();}
+ if(ds.scope){A.exp.scope=ds.scope;return renderApp();}
+ if(ds.fmt){A.exp.fmt=ds.fmt;return renderApp();}
+ if(ds.tone){A.ntone=ds.tone;return renderApp();}
+ if(ds.addroom){A.wsid=ds.addroom;A.sheet='newroom';return renderApp();}
+ if(ds.preset){const p=proj(A.pid),w=p.ws.find(x=>x.id===A.wsid)||p.ws[0];const r=mkRoom($('#nr-n').value||'غرفة',ds.preset,2.9);r.walls.forEach(x=>x.src='manual');const last=w.rooms[w.rooms.length-1];r.pos={x:last?last.pos.x+geo(last).pts.reduce((m,q)=>Math.max(m,q[0]),0):0,y:last?last.pos.y:0};w.rooms.push(r);A.sheet=null;A.ed={sel:0,tab:'walls',zoom:1,hist:[],fut:[]};p.sync='pending';return go('room',{rid:r.id});}
+ const a=ds.a;
+ if(a==='closesheet'){if(ev.target!==t)return;A.sheet=null;return renderApp();}
+ ({
+ back,
+ otp(){A.otp=true;renderApp();},otpback(){A.otp=false;renderApp();},
+ login(){A.screen='projects';A.navTab='projects';A.stack=[];renderApp(true);toast('تم تسجيل الدخول');},
+ forgot(){toast('أُرسل رابط الاستعادة إلى بريدك');},
+ lang(){toast('النسخة الإنجليزية (LTR) ضمن نطاق التصميم');},
+ newproj(){A.sheet='newproj';renderApp();},
+ createproj(){const n=$('#np-n').value||'مشروع جديد';const p={id:'p'+uid(),name:n,client:$('#np-c').value,addr:$('#np-a').value,date:'13 ديسمبر 2026',status:'draft',sync:'pending',eng:[S.user.name],tone:A.ntone||'laser',ws:[{id:uid(),name:'الطابق الأرضي',rooms:[]}],photos:[],docs:[],notes:$('#np-x').value};S.projects.unshift(p);A.sheet=null;go('project',{pid:p.id});toast('أُنشئ المشروع وسيُزامن عند توفر الاتصال');},
+ coverphoto(){toast('يفتح معرض الصور في التطبيق الفعلي');},
+ other(){toast('مجلد «أخرى»: 3 قياسات وصور غير مصنّفة');},
+ projmenu(){A.sheet='projmenu';renderApp();},roommenu(){A.sheet='roommenu';renderApp();},
+ map(){A.sheet='map';renderApp();},maps(){toast('يفتح تطبيق الخرائط على الموقع');},
+ resolve(){proj(A.pid).sync='synced';toast('تم دمج التغييرات: احتُفظ بنسختك المحلية');},
+ addws(){const p=proj(A.pid);p.ws.push({id:uid(),name:`مساحة عمل ${p.ws.length+1}`,rooms:[]});renderApp();},
+ addphoto(){const p=proj(A.pid);const ph={id:'ph'+uid(),name:`صورة ${p.photos.length+1}`,ann:[]};p.photos.push(ph);go('photo',{phid:ph.id});toast('صورة تجريبية بدل الكاميرا');},
+ sendreview(){const p=proj(A.pid);p.status='review';p.sync='synced';toast('أُرسل للمشرف — يظهر الآن في «لوحة المهندسين والمشرفين»');renderApp();},
+ dupproj(){const p=proj(A.pid);const c=JSON.parse(JSON.stringify(p));c.id='p'+uid();c.name=p.name+' (قالب)';c.status='draft';c.sync='pending';c.ws.forEach(w=>{w.id=uid();w.rooms.forEach(r=>r.id=uid());});S.projects.unshift(c);A.sheet=null;toast('نُسخ المشروع كقالب');renderApp();},
+ archive(){const p=proj(A.pid);p.archived=!p.archived;A.sheet=null;toast(p.archived?'نُقل إلى الأرشيف':'أُعيد من الأرشيف');renderApp();},
+ duproom(){const{w,r}=findRoom(A.rid);const c=JSON.parse(JSON.stringify(r));c.id=uid();c.name=r.name+' (2)';c.pos={x:r.pos.x+geo(r).pts.reduce((m,q)=>Math.max(m,q[0]),0)+.4,y:r.pos.y};w.rooms.push(c);A.sheet=null;toast('كُررت الغرفة بنفس الأبعاد');A.rid=c.id;renderApp();},
+ rename(){A.sheet='rename';renderApp();},dorename(){edRoom().name=$('#rn').value;A.sheet=null;renderApp();},
+ 'preset-reset'(){A.sheet=null;toast('حُفظت الغرفة كقالب');renderApp();},
+ delroom(){const{w,r}=findRoom(A.rid);w.rooms=w.rooms.filter(x=>x!==r);A.sheet=null;back();toast('حُذفت الغرفة');},
+ zin(){A.ed.zoom=Math.min(2.4,A.ed.zoom*1.25);renderApp();},zout(){A.ed.zoom=Math.max(.5,A.ed.zoom/1.25);renderApp();},
+ rot(){const r=edRoom();snap();const m={E:'S',S:'W',W:'N',N:'E'};r.walls.forEach(w=>w.d=m[w.d]);renderApp();},
+ undo(){const e=A.ed;if(!e.hist.length)return;const r=edRoom();e.fut.push(JSON.stringify({walls:r.walls,openings:r.openings,height:r.height,thick:r.thick}));restore(e.hist.pop());renderApp();},
+ redo(){const e=A.ed;if(!e.fut.length)return;const r=edRoom();e.hist.push(JSON.stringify({walls:r.walls,openings:r.openings,height:r.height,thick:r.thick}));restore(e.fut.pop());renderApp();},
+ fix(){snap();fixClosure(edRoom());toast('عُدّل طول الجدار الأخير في كل اتجاه لإغلاق الشكل');renderApp();},
+ autofill(){S.set.autofill=!S.set.autofill;renderApp();},
+ measure(){takeReading();},
+ scan(){A.scanning=true;renderApp();setTimeout(()=>{A.scanning=false;if(!S.devices.find(d=>d.id==='d5'))S.devices.push({id:'d5',model:'Leica DISTO D110',sn:'D110-33017',mine:false,state:'off',bat:null,last:null});renderApp();},1600);},
+ annundo(){const ph=proj(A.pid).photos.find(x=>x.id===A.phid);ph.ann.pop();renderApp();},
+ phsave(){toast('حُفظت الصورة الأصلية والنسخة الموسومة');},phshare(){toast('مشاركة الصورة الموسومة عبر تطبيقات الهاتف');},
+ clrsel(){A.selMeas=[];renderApp();},
+ manualm(){A.sheet='manualm';renderApp();},
+ addmanual(){const v=toM(+$('#mm-v').value);if(!(v>0))return;S.readings.unshift({id:'m'+(++mcount),v,time:new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'}),dev:'يدوي',type:$('#mm-t').value,label:$('#mm-l').value});A.sheet=null;renderApp();},
+ doexport(){toast(`أُنشئ ملف ${A.exp.fmt.toUpperCase()} (محاكاة — لا يُحمَّل ملف في النموذج)`);},
+ sharelink(){A.lastTok=uid();S.shares.unshift({id:uid(),proj:A.pid,token:A.lastTok,perm:'عرض فقط',exp:'2027-01-12',pw:true,views:0});A.sheet='sharelink';renderApp();},
+ copylink(){try{navigator.clipboard.writeText(`https://smart-measure.example/s/${A.lastTok}`).then(()=>toast('نُسخ الرابط'),()=>toast('تعذّر النسخ في هذا العرض'));}catch(e){toast('تعذّر النسخ في هذا العرض');}},
+ sharesys(){toast('يفتح قائمة المشاركة في الهاتف');},
+ editprof(){toast('تعديل الاسم والصورة وكلمة المرور');},
+ syncnow(){S.projects.forEach(p=>{if(p.sync==='pending')p.sync='synced';});toast('تمت المزامنة — بقي تعارض واحد يحتاج قرارك');renderApp();},
+ pages(){toast('الصفحات الثابتة تُدار من لوحة الإدارة');},
+ logout(){A.screen='login';A.otp=false;A.stack=[];renderApp(true);},
+ freedraw(){A.sheet=null;A.ed.draw={walls:[]};go('draw');},
+ drawundo(){A.ed.draw.walls.pop();renderApp();},
+ drawclose(){const d=A.ed.draw;let x=0,y=0;d.walls.forEach(w=>{x+=D[w.d][0]*w.l;y+=D[w.d][1]*w.l;});
+  if(Math.abs(y)>.01)d.walls.push({d:y>0?'N':'S',l:Math.abs(y),src:'manual'});if(Math.abs(x)>.01)d.walls.push({d:x>0?'W':'E',l:Math.abs(x),src:'manual'});
+  // ensure clockwise
+  const r={id:uid(),name:'غرفة مرسومة',height:2.9,thick:.2,walls:d.walls,openings:[],pos:{x:0,y:0}};
+  let s=0;const pts=geo(r).pts;for(let i=0;i<r.walls.length;i++)s+=pts[i][0]*pts[i+1][1]-pts[i+1][0]*pts[i][1];
+  if(s<0){const m={E:'W',W:'E',N:'S',S:'N'};r.walls=r.walls.slice().reverse().map(w=>({...w,d:m[w.d]}));}
+  const p=proj(A.pid),w=p.ws.find(x=>x.id===A.wsid)||p.ws[0];const last=w.rooms[w.rooms.length-1];if(last)r.pos={x:last.pos.x+geo(last).pts.reduce((m,q)=>Math.max(m,q[0]),0),y:last.pos.y};w.rooms.push(r);
+  A.rid=r.id;A.ed={sel:0,tab:'walls',zoom:1,hist:[],fut:[]};A.screen='room';renderApp(true);toast('أُغلق الشكل — أسند الأطوال من الجهاز');}
+ })[a]?.();
+}
+
+function appInput(ev){const t=ev.target,ds=t.dataset;
+ if(t.id==='q'){A.q=t.value;const pos=t.selectionStart;renderApp();const q=$('#q');q.focus();q.setSelectionRange(pos,pos);return;}
+ if(ds.ms){A.selMeas=t.checked?[...A.selMeas,ds.ms]:A.selMeas.filter(x=>x!==ds.ms);return renderApp();}
+}
+function appChange(ev){const t=ev.target,ds=t.dataset;if(A.screen!=='room')return;const r=edRoom();const v=toM(parseFloat(t.value));if(!(v>=0))return;
+ if(ds.wl!=null){snap();r.walls[+ds.wl].l=+v.toFixed(3);r.walls[+ds.wl].src='manual';A.ed.sel=+ds.wl;renderApp();}
+ else if(t.id==='rh'){snap();r.height=v;renderApp();}
+ else if(t.id==='rt'){snap();r.thick=Math.max(.05,v);renderApp();}
+ else if(ds.op){snap();const o=r.openings.find(x=>x.id===ds.op);o[ds.k]=v;renderApp();}
+}
+let drag=null;
+function svgPt(svg,ev){const b=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(ev.clientX-b.left)/b.width*vb.width,(ev.clientY-b.top)/b.height*vb.height];}
+function appDown(ev){
+ const ps=ev.target.closest('#phsvg');
+ if(ps){const p=svgPt(ps,ev);const ph=proj(A.pid).photos.find(x=>x.id===A.phid);const lv=connected()&&S.readings[0]?S.readings[0].v:null;
+  if(A.tool==='angle'){ph.ann.push({t:'angle',x1:p[0],y1:p[1],c:A.color,v:'90.0°'});renderApp();return;}
+  if(A.tool==='text'){ph.ann.push({t:'text',x1:p[0],y1:p[1],c:A.color,v:($('#anntxt')?.value||'ملاحظة')});renderApp();return;}
+  drag={svg:ps,a:{t:A.tool,x1:p[0],y1:p[1],x2:p[0],y2:p[1],c:A.color,v:''},ph,lv};ph.ann.push(drag.a);ps.setPointerCapture?.(ev.pointerId);return;}
+ const ds=ev.target.closest('#drawsvg');
+ if(ds){const p=svgPt(ds,ev);const d=A.ed.draw;let x=0,y=0;d.walls.forEach(w=>{x+=D[w.d][0]*w.l;y+=D[w.d][1]*w.l;});
+  const tx=Math.round((p[0]-60)/40*2)/2,ty=Math.round((p[1]-60)/40*2)/2;const dx=tx-x,dy=ty-y;
+  if(Math.abs(dx)>=Math.abs(dy)){if(Math.abs(dx)<.5)return;d.walls.push({d:dx>0?'E':'W',l:Math.abs(dx),src:'manual'});}else{if(Math.abs(dy)<.5)return;d.walls.push({d:dy>0?'S':'N',l:Math.abs(dy),src:'manual'});}
+  renderApp();}
+}
+function appMove(ev){if(!drag)return;const p=svgPt(drag.svg,ev);drag.a.x2=p[0];drag.a.y2=p[1];const a=drag.a;
+ if(a.t==='arrow'){const len=Math.hypot(a.x2-a.x1,a.y2-a.y1)/52;a.v=fL(drag.lv??len);}else{const w=Math.abs(a.x2-a.x1)/52,h=Math.abs(a.y2-a.y1)/52;a.v=fA(w*h);}
+ const svg=drag.svg;const old=svg.querySelector('g:last-of-type');const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.innerHTML=annSVG(a);if(old&&old.dataset.live)old.replaceWith(tmp.firstChild||tmp);else svg.appendChild(tmp.firstChild||tmp);svg.lastChild.dataset.live=1;}
+function appUp(){if(!drag)return;const a=drag.a;if(Math.hypot(a.x2-a.x1,a.y2-a.y1)<12)drag.ph.ann.pop();drag=null;renderApp();}
+
+// ================= WEB PANELS =================
+const Wst={engineers:{page:'home',role:'supervisor',rev:null,selWall:null},admin:{page:'home',role:'super'},client:{auth:false,pid:null}};
+let modal=null,wt=null;
+function wtoast(m){clearTimeout(wt);let el=$('#wtoast');el.innerHTML=`<div class="wtoast" role="status">${esc(m)}</div>`;wt=setTimeout(()=>el.innerHTML='',2800);}
+function openModal(html){modal=html;$('#wmodal').innerHTML=`<div class="modal-bg" data-w="closemodal"><div class="modal" role="dialog">${html}</div></div>`;}
+function closeModal(){modal=null;$('#wmodal').innerHTML='';}
+const sideNav=(items,cur,head)=>`<nav class="wside"><div class="wsh">${head}</div>${items.map(([k,l,ic,hide])=>hide?'':`<button data-wp="${k}" aria-current="${cur===k}">${I(ic,'ic sm')}${l}</button>`).join('')}</nav>`;
+
+function engPanel(){const st=Wst.engineers,role=st.role;
+ const pend=S.projects.filter(p=>p.status==='review');
+ const items=[['home','الرئيسية','home'],['projects','المشاريع','folder'],['reviews',`المراجعات${pend.length?` (${pend.length})`:''}`,'check',role!=='supervisor'],['team','الفريق والتقارير','users',role!=='supervisor'],['shares','روابط المشاركة','link',role==='draftsman']];
+ let c='';const P=st.page;
+ const roleSel=`<label class="role">الدور الحالي <select id="engrole"><option value="supervisor" ${role==='supervisor'?'selected':''}>مشرف — م. فيصل الدوسري</option><option value="engineer" ${role==='engineer'?'selected':''}>مهندس — سارة القحطاني</option><option value="draftsman" ${role==='draftsman'?'selected':''}>رسّام — مكتب فني</option></select></label>`;
+ if(P==='home'){
+  c=`<div class="wtop"><h2>${role==='supervisor'?`${pend.length} مخططات بانتظار مراجعتك`:'مشاريعي ونشاطي'}</h2>${roleSel}</div>
+  <div class="kpis"><div class="kpi"><small>مشاريع نشطة</small><b>${S.projects.filter(p=>p.status!=='approved').length}</b></div><div class="kpi"><small>بانتظار المراجعة</small><b>${pend.length}</b></div><div class="kpi"><small>غرف مقاسة هذا الشهر</small><b>46</b><span>+12 عن الشهر الماضي</span></div><div class="kpi"><small>مساحة مقاسة</small><b class="ltr" style="text-align:start">1,284 م²</b></div></div>
+  <div class="g2"><div class="panel"><h4>بانتظار المراجعة</h4>${pend.map(p=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="sp"><b>${esc(p.name)}</b><br><span class="mu">${esc(p.eng.join('، '))} · ${roomCount(p)} غرف</span></span>${role==='supervisor'?`<button class="btn" style="min-height:38px" data-rev="${p.id}">مراجعة</button>`:badge(p.status)}</div>`).join('')||'<p class="mu">لا شيء بانتظار المراجعة. أرسل مخططًا من التطبيق ليظهر هنا.</p>'}</div>
+  <div class="panel"><h4>المهام القادمة</h4>${S.tasks.filter(t=>!t.done).map(t=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(t.title)}</b><div class="mu">${esc(t.proj)} · ${t.when}</div></div>`).join('')}</div>
+  <div class="panel"><h4>آخر النشاطات</h4>${S.audit.slice(0,4).map(a=>`<div class="cm"><span class="av">${a[0][0]}</span><span>${esc(a[0])} ${esc(a[1])}<br><span class="mu">${a[2]}</span></span></div>`).join('')}</div></div>`;}
+ else if(P==='projects'){
+  c=`<div class="wtop"><h2>المشاريع</h2>${roleSel}${role==='supervisor'?`<button class="btn" data-w="newassign">${I('plus','ic sm')} مشروع وإسناد</button>`:''}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>المشروع</th><th>العميل</th><th>المهندسون</th><th>الغرف</th><th>الحالة</th><th>المزامنة</th><th></th></tr></thead><tbody>
+  ${S.projects.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="mu">${p.date}</span></td><td>${esc(p.client)}</td><td>${esc(p.eng.join('، '))}</td><td>${roomCount(p)}</td><td>${badge(p.status)}</td><td>${syncB(p.sync)}</td><td><button class="lnk" data-rev="${p.id}">${role==='draftsman'?'فتح وتدقيق':'فتح'}</button></td></tr>`).join('')}</tbody></table></div>`;}
+ else if(P==='reviews'){
+  c=`<div class="wtop"><h2>المراجعات</h2>${roleSel}</div>${S.projects.filter(p=>p.status==='review').map(p=>`<div class="panel row" style="margin-bottom:10px"><span class="sp"><b>${esc(p.name)}</b><br><span class="mu">أرسله ${esc(p.eng[0])} · ${roomCount(p)} غرف · ${fA(projArea(p))}</span></span><button class="btn" data-rev="${p.id}">مراجعة</button></div>`).join('')||'<p class="mu">لا مراجعات معلّقة.</p>'}`;}
+ else if(P==='review'){const p=proj(st.rev);const rooms=p.ws.flatMap(w=>w.rooms);const r=rooms.find(x=>x.id===st.room)||rooms[0];st.room=r.id;const g=geo(r);const cs=S.comments.filter(x=>x.room===r.id);
+  c=`<div class="wtop"><button class="ib" data-wp="projects" aria-label="رجوع">${I('back')}</button><h2>${esc(p.name)} ${badge(p.status)}</h2>${roleSel}</div>
+  <div class="chips" style="padding:0 0 12px">${rooms.map(x=>`<button class="chip" aria-pressed="${x.id===r.id}" data-room="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+   <div class="panel" style="background:var(--card)" id="revcv">${roomSVG(r,{w:520,h:380,labels:true,hit:true,sel:st.selWall??-1,comments:cs,grid:true})}<p class="mu" style="margin:6px 0 0">${role==='supervisor'?'اضغط على جدار لإضافة تعليق عليه.':role==='draftsman'?'عدّل الأبعاد من الجدول ثم صدّر DXF.':'عرض فقط.'}</p></div>
+   <div>
+    <div class="stats" style="margin-bottom:12px"><div><small>الأرضية</small><b>${fA(g.area)}</b></div><div><small>المحيط</small><b>${fL(g.per)}</b></div><div><small>الحجم</small><b>${fV(g.vol)}</b></div><div><small>الارتفاع</small><b>${fL(r.height)}</b></div><div><small>جدران إجمالية</small><b>${fA(g.gross)}</b></div><div><small>جدران صافية</small><b>${fA(g.net)}</b></div></div>
+    ${role==='draftsman'?`<div class="panel" style="margin-bottom:12px"><h4>تدقيق الأبعاد</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px">${r.walls.map((w,i)=>`<label class="mu" style="font-size:12px">جدار ${i+1}<input type="number" step="0.01" value="${fN(w.l)}" data-dw="${i}" class="ltr" style="width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:center;font-size:15px"></label>`).join('')}</div>
+     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn g" data-w="exp-dxf">${I('dl','ic sm')} DXF</button><button class="btn g" data-w="exp-pdf">${I('dl','ic sm')} PDF</button><button class="btn g" data-w="upload">${I('file','ic sm')} رفع ملف معدّل</button></div></div>`:''}
+    <div class="panel" style="margin-bottom:12px"><h4>التعليقات (${cs.length})</h4>${cs.map(x=>`<div class="cm"><span class="av">${x.by[0]}</span><span><b>${esc(x.by)}</b> · جدار ${x.wall+1}<br>${esc(x.text)}<br><span class="mu">${x.at}</span></span></div>`).join('')||'<p class="mu" style="margin:0">لا تعليقات.</p>'}
+     ${role==='supervisor'&&st.selWall!=null?`<div class="row" style="gap:6px;margin-top:10px"><input id="cmtxt" placeholder="تعليق على الجدار ${st.selWall+1}" style="flex:1;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px"><button class="btn" data-w="addcm">إضافة</button></div>`:''}</div>
+    ${role==='supervisor'?`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" style="background:var(--ok);color:var(--card)" data-w="approve" ${p.status==='approved'?'disabled':''}>${I('check','ic sm')} اعتماد المخطط</button><button class="btn g" data-w="return" ${p.status==='approved'?'disabled':''}>إعادة للتعديل</button><button class="btn g" data-w="mkshare">${I('link','ic sm')} رابط للعميل</button></div>`:''}
+   </div></div>`;}
+ else if(P==='team'){const eng=[['سارة القحطاني',18,412],['عمر الحربي',14,356],['هند الزهراني',9,221],['عبدالله المطيري',5,96]];const mx=18;
+  c=`<div class="wtop"><h2>سارة تقود الفريق بـ 18 غرفة هذا الشهر</h2>${roleSel}<button class="btn" data-w="invite">${I('plus','ic sm')} دعوة مهندس</button></div>
+  <div class="g2"><div class="panel"><h4>الغرف المقاسة لكل مهندس — ديسمبر</h4><div class="bars">${eng.map(e=>`<div><span>${e[0]}</span><i style="width:${e[1]/mx*100}%"></i><b class="ltr">${e[1]}</b></div>`).join('')}</div></div>
+  <div class="panel"><h4>أعضاء الفريق</h4><table><tbody>${eng.map((e,i)=>`<tr><td><b>${e[0]}</b><br><span class="mu ltr">${e[2]} م² مقاسة</span></td><td>${i===3?'<span class="badge b-draft">معطّل</span>':'<span class="badge b-approved">نشط</span>'}</td><td><button class="lnk" data-w="toggleuser">${i===3?'تفعيل':'تعطيل'}</button></td></tr>`).join('')}</tbody></table></div></div>`;}
+ else if(P==='shares'){
+  c=`<div class="wtop"><h2>روابط المشاركة</h2>${roleSel}<button class="btn" data-w="mkshare">${I('plus','ic sm')} رابط جديد</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>المشروع</th><th>الرابط</th><th>الصلاحية</th><th>الانتهاء</th><th>كلمة مرور</th><th>المشاهدات</th></tr></thead><tbody>${S.shares.map(s=>`<tr><td>${esc(proj(s.proj)?.name)}</td><td class="ltr">/s/${s.token}</td><td>${s.perm}</td><td class="ltr">${s.exp}</td><td>${s.pw?'نعم':'لا'}</td><td>${s.views}</td></tr>`).join('')}</tbody></table></div><p class="mu">روابط تجريبية.</p>`;}
+ return `<div class="web">${sideNav(items,P==='review'?'projects':P,'لوحة المهندسين والمشرفين')}<div class="wmain">${c}</div></div>`;
+}
+
+function adminPanel(){const st=Wst.admin,sup=st.role==='super';const P=st.page;
+ const items=[['home','الرئيسية','chart'],['users','المستخدمون والفرق','users'],['projects','المشاريع','folder'],['devices','الأجهزة المدعومة','laser'],['content','المحتوى والإعدادات','tmpl'],['subs','الاشتراكات والمالية','money',!sup],['audit','سجل النشاطات','shield']];
+ const roleSel=`<label class="role">الدور <select id="admrole"><option value="super" ${sup?'selected':''}>المدير العام</option><option value="admin" ${!sup?'selected':''}>مدير النظام</option></select></label>`;
+ let c='';
+ if(P==='home'){const wk=[38,52,47,61,58,73,66];const days=['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+  c=`<div class="wtop"><h2>القياسات ارتفعت 31% هذا الأسبوع</h2>${roleSel}</div>
+  <div class="kpis"><div class="kpi"><small>مستخدمون نشطون</small><b>128</b><span>+9</span></div><div class="kpi"><small>المشاريع</small><b>342</b></div><div class="kpi"><small>الغرف</small><b>2,918</b></div><div class="kpi"><small>الصور</small><b>6,407</b></div><div class="kpi"><small>القياسات</small><b>41.2k</b></div><div class="kpi"><small>أجهزة متصلة هذا الشهر</small><b>87</b></div>${sup?`<div class="kpi"><small>الإيراد الشهري</small><b class="ltr" style="text-align:start">SAR 18,450</b><span>+6%</span></div><div class="kpi"><small>اشتراكات نشطة</small><b>54</b></div>`:''}</div>
+  <div class="g2"><div class="panel"><h4>القياسات اليومية — هذا الأسبوع</h4><div class="cols">${wk.map((v,i)=>`<div><b style="color:var(--ink);font-size:12px">${v*10}</b><i style="height:${v/73*100}%"></i>${days[i]}</div>`).join('')}</div></div>
+  <div class="panel"><h4>أكثر موديلات الأجهزة استخدامًا</h4><div class="bars">${[['Leica DISTO D2',34],['Hilti PD-E',21],['Leica DISTO X3',17],['Stabila LD 520',9],['إدخال يدوي',6]].map(m=>`<div><span>${m[0]}</span><i style="width:${m[1]/34*100}%;background:var(--laser)"></i><b class="ltr">${m[1]}</b></div>`).join('')}</div></div></div>`;}
+ else if(P==='users'){const us=[['ريم العنزي','مدير نظام','الإدارة','نشط'],['فيصل الدوسري','مشرف','المنطقة الوسطى','نشط'],['سارة القحطاني','مهندس','المنطقة الوسطى','نشط'],['عمر الحربي','مهندس','المنطقة الغربية','نشط'],['مكتب البناء الفني','رسّام','المنطقة الوسطى','نشط'],['ماجد الشهري','مهندس','المنطقة الشرقية','معطّل']];
+  c=`<div class="wtop"><h2>المستخدمون والفرق</h2>${roleSel}<button class="btn g" data-w="newteam">${I('users','ic sm')} فريق جديد</button><button class="btn" data-w="invite">${I('plus','ic sm')} دعوة مستخدم</button></div>
+  <div class="chips" style="padding:0 0 12px">${['الكل','المنطقة الوسطى','المنطقة الغربية','المنطقة الشرقية'].map((x,i)=>`<span class="chip" aria-pressed="${i===0}">${x}</span>`).join('')}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>المستخدم</th><th>الدور</th><th>الفريق</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${us.map(u=>`<tr><td><b>${u[0]}</b></td><td><span class="tag">${u[1]}</span></td><td>${u[2]}</td><td><span class="badge ${u[3]==='نشط'?'b-approved':'b-draft'}">${u[3]}</span></td><td class="row" style="gap:10px"><button class="lnk" data-w="perm">الصلاحيات</button><button class="lnk" data-w="resetpw">إعادة كلمة المرور</button></td></tr>`).join('')}</tbody></table></div>`;}
+ else if(P==='projects'){
+  c=`<div class="wtop"><h2>كل المشاريع</h2>${roleSel}</div><div class="g2"><div class="panel mapbox" style="padding:0">${mapArt(240)}</div>
+  <div class="panel"><h4>حسب الحالة</h4><div class="bars">${Object.keys(STATUS).map(k=>{const n=S.projects.filter(p=>p.status===k).length;return `<div><span>${STATUS[k]}</span><i style="width:${n*25}%"></i><b>${n}</b></div>`;}).join('')}</div><p class="mu">المحذوف يُسترجع خلال 30 يومًا.</p><button class="btn g" data-w="trash">${I('archive','ic sm')} سلة المحذوفات (2)</button></div></div>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>المشروع</th><th>المالك</th><th>الحالة</th><th>المساحة</th><th></th></tr></thead><tbody>${S.projects.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.eng[0])}</td><td>${badge(p.status)}</td><td class="ltr">${fA(projArea(p))}</td><td><button class="lnk" data-w="transfer">نقل الملكية</button></td></tr>`).join('')}</tbody></table></div>`;}
+ else if(P==='devices'){
+  c=`<div class="wtop"><h2>الموديلات المدعومة</h2>${roleSel}<button class="btn" data-w="newmodel">${I('plus','ic sm')} موديل</button></div>
+  <p class="mu" style="margin-top:-8px">تغيير الحالة يصل للتطبيقات عن بُعد دون تحديث من المتجر. تُعرض أسماء الموديلات فقط دون شعارات الشركات.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>الشركة</th><th>الموديل</th><th>البروتوكول</th><th>الحالة</th><th>المستخدمون</th></tr></thead><tbody>${DEV.map((d,i)=>`<tr><td>${d[0]}</td><td class="ltr" style="text-align:start"><b>${d[1]}</b></td><td>${d[2]}</td><td><select data-dst="${i}" style="height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 8px">${['مفعّل','تجريبي','معطّل'].map(s=>`<option ${d[3]===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${d[4]}</td></tr>`).join('')}</tbody></table></div>
+  <div class="panel" style="margin-top:14px"><h4>آخر الأجهزة المرتبطة</h4><table><tbody>${S.devices.filter(d=>d.mine).map(d=>`<tr><td class="ltr" style="text-align:start">${d.model}</td><td class="ltr">${d.sn}</td><td>${esc(S.user.name)}</td><td>${d.state==='on'?'<span style="color:var(--ok)">متصل الآن</span>':'قبل ساعة'}</td></tr>`).join('')}</tbody></table></div>`;}
+ else if(P==='content'){
+  c=`<div class="wtop"><h2>المحتوى والإعدادات</h2>${roleSel}</div><div class="g2">
+  <div class="panel"><h4>قالب تقرير PDF</h4><div class="fld"><label>لون الترويسة</label><div class="row" style="gap:8px">${['#C8341B','#1D6670','#22272B'].map((c,i)=>`<span style="width:36px;height:36px;border-radius:10px;background:${c};${i===0?'outline:3px solid var(--ink);outline-offset:2px':''}"></span>`).join('')}</div></div>
+   <div class="fld"><label>التذييل</label><input value="القياس الذكي — تقرير قياس ميداني"></div>
+   ${['المخطط بالأبعاد','جدول المساحات','الصور الموسومة','رقم الصفحة','شعار الشركة'].map(x=>`<label class="row" style="padding:5px 0"><input type="checkbox" checked style="width:20px;height:20px;accent-color:var(--laser)"> ${x}</label>`).join('')}</div>
+  <div class="panel"><h4>أنواع الفتحات الافتراضية</h4><table><thead><tr><th>النوع</th><th>العرض</th><th>الارتفاع</th></tr></thead><tbody><tr><td>باب</td><td class="ltr">0.90</td><td class="ltr">2.10</td></tr><tr><td>نافذة</td><td class="ltr">1.20</td><td class="ltr">1.20</td></tr><tr><td>فتحة</td><td class="ltr">1.00</td><td class="ltr">2.10</td></tr></tbody></table>
+   <h4 style="margin-top:16px">قوالب الغرف</h4><div class="row" style="gap:8px">${['rect','L','U','T'].map(k=>`<span class="card" style="padding:4px;width:64px">${roomSVG(mkRoom('',k),{w:56,h:44})}</span>`).join('')}</div></div>
+  <div class="panel"><h4>إعدادات عامة</h4><div class="fld"><label>الوحدات الافتراضية</label><select><option>متري</option><option>إمبراطوري</option></select></div><div class="fld"><label>مدة روابط المشاركة (يوم)</label><input type="number" value="30"></div><div class="fld"><label>حد رفع الملفات (MB)</label><input type="number" value="25"></div><label class="row"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--laser)"> السماح بالتسجيل المفتوح</label></div>
+  <div class="panel"><h4>إشعار جماعي</h4><div class="fld"><label>النص</label><textarea>تحديث جديد: دعم موديل Leica DISTO D110.</textarea></div><button class="btn" data-w="broadcast">إرسال عبر FCM</button></div></div>`;}
+ else if(P==='subs'){
+  c=`<div class="wtop"><h2>الاشتراكات والمالية</h2>${roleSel}<button class="btn g" data-w="finexp">${I('dl','ic sm')} تصدير Excel</button></div>
+  <div class="g2">${[['مجاني','0','3 مشاريع · مستخدم واحد · بدون DXF',22],['احترافي','79','مشاريع غير محدودة · DXF · شعار مخصّص',38],['فريق','249','حتى 10 مستخدمين · لوحة المشرف · تقارير',16]].map(p=>`<div class="panel"><h4>${p[0]}</h4><b style="font-size:28px" class="ltr">SAR ${p[1]}</b><span class="mu"> / شهر</span><p class="mu">${p[2]}</p><b>${p[3]}</b> مشترك</div>`).join('')}</div>
+  <div class="panel" style="margin-top:14px"><h4>آخر المعاملات</h4><table class="stack"><thead><tr><th>العميل</th><th>الخطة</th><th>المبلغ</th><th>القناة</th><th>التاريخ</th></tr></thead><tbody>${[['شركة نخيل للتطوير','فريق','2,490','بوابة الويب','12 ديسمبر'],['م. خالد العتيبي','احترافي','79','App Store','11 ديسمبر'],['مكتب الرؤية','احترافي','79','Google Play','9 ديسمبر']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu">أرقام تجريبية.</p>`;}
+ else if(P==='audit'){
+  c=`<div class="wtop"><h2>سجل النشاطات</h2>${roleSel}</div><div class="scroll"><table class="stack"><thead><tr><th>من</th><th>ماذا</th><th>متى</th><th>الجهاز</th></tr></thead><tbody>${S.audit.map(a=>`<tr>${a.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="panel" style="margin-top:14px"><h4>الجلسات النشطة</h4><table><tbody><tr><td>ريم العنزي</td><td>Chrome · الرياض</td><td><span class="badge b-approved">2FA</span></td><td><button class="lnk" data-w="endsess">إنهاء الجلسة</button></td></tr><tr><td>سارة القحطاني</td><td>iPhone 15 · التطبيق</td><td></td><td><button class="lnk" data-w="endsess">إنهاء الجلسة</button></td></tr></tbody></table></div>`;}
+ return `<div class="web">${sideNav(items,P,'لوحة الإدارة')}<div class="wmain">${c}</div></div>`;
+}
+const DEV=[['Leica','DISTO D2','BLE موثّق','مفعّل',34],['Leica','DISTO X3','BLE موثّق','مفعّل',17],['Hilti','PD-E','SDK رسمي','مفعّل',21],['Stabila','LD 520','BLE موثّق','تجريبي',9],['Leica','DISTO D110','BLE موثّق','تجريبي',2],['Bosch','GLM 50 C','SDK بشروط','معطّل',0]];
+
+function clientPanel(){const st=Wst.client;
+ if(!st.auth)return `<div class="web" style="grid-template-columns:minmax(0,1fr);place-items:center;padding:30px 16px"><div style="width:min(420px,100%)">
+  <h2 style="font-size:30px;line-height:1.1;margin:0 0 8px">مخططاتك جاهزة للاطلاع</h2><p class="mu">فتحت رابطًا آمنًا أرسله لك فريق القياس. الرابط محمي بكلمة مرور وينتهي في 10 يناير 2027.</p>
+  <div class="card ltr" style="margin-bottom:12px;font-size:14px">https://smart-measure.example/s/k7Q2xa</div>
+  <div class="fld"><label for="cpw">كلمة المرور</label><input id="cpw" type="password" value="123456"></div>
+  <button class="btn w" data-w="clogin">عرض المخططات</button><p class="mu" style="font-size:13px">رابط وكلمة مرور تجريبيان.</p></div></div>`;
+ const ap=S.projects.filter(p=>p.status==='approved');const p=proj(st.pid)||ap[0];
+ if(!p)return `<div class="web" style="grid-template-columns:1fr;padding:30px">لا مخططات معتمدة.</div>`;st.pid=p.id;
+ const rooms=p.ws.flatMap(w=>w.rooms);
+ return `<div class="web" style="grid-template-columns:minmax(0,1fr)"><div class="wmain">
+ <div class="wtop"><div class="sp"><h2>${esc(p.name)}</h2><span class="mu">${esc(p.client)} · اعتُمد بواسطة م. فيصل الدوسري</span></div>${ap.length>1?`<select id="cproj" style="height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px">${ap.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}<button class="btn g" data-w="cdl">${I('dl','ic sm')} PDF</button><button class="btn g" data-w="cdl">${I('dl','ic sm')} Excel</button></div>
+ <div class="kpis"><div class="kpi"><small>المساحة الكلية</small><b class="ltr" style="text-align:start">${fA(projArea(p))}</b></div><div class="kpi"><small>الغرف</small><b>${rooms.length}</b></div><div class="kpi"><small>الصور الموسومة</small><b>${p.photos.length}</b></div></div>
+ <div class="g2">${p.ws.map(w=>`<div class="panel" style="background:var(--card)"><h4>${esc(w.name)}</h4>${floorSVG(w,{w:460,h:260,names:true})}</div>`).join('')}
+ <div class="panel"><h4>جدول المساحات</h4><table class="stack"><thead><tr><th>الغرفة</th><th>الأرضية</th><th>المحيط</th><th>الارتفاع</th><th>جدران صافية</th></tr></thead><tbody>${rooms.map(r=>{const g=geo(r);return `<tr><td>${esc(r.name)}</td><td class="ltr">${fA(g.area)}</td><td class="ltr">${fL(g.per)}</td><td class="ltr">${fL(r.height)}</td><td class="ltr">${fA(g.net)}</td></tr>`;}).join('')}</tbody></table></div></div>
+ <div class="g2" style="margin-top:14px">${rooms.map(r=>`<div class="panel" style="background:var(--card)"><h4>${esc(r.name)}</h4>${roomSVG(r,{w:440,h:280,labels:true})}</div>`).join('')}</div>
+ <div class="panel" style="margin-top:14px;max-width:640px"><h4>تعليق أو طلب تعديل</h4><textarea id="ccm" style="width:100%;height:80px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;font-size:16px">نرجو إضافة قياس ارتفاع السقف المستعار في غرفة الاجتماعات.</textarea><button class="btn" style="margin-top:8px" data-w="ccomment">إرسال للمشرف</button></div>
+ </div></div>`;
+}
+
+function webClick(ev){const t=ev.target.closest('[data-wp],[data-w],[data-rev],[data-room],[data-wall]');if(!t)return;const ds=t.dataset;
+ const sv=S.surface,st=Wst[sv];
+ if(ds.wp){st.page=ds.wp;return render();}
+ if(ds.rev){st.page='review';st.rev=ds.rev;st.room=null;st.selWall=null;return render();}
+ if(ds.room){st.room=ds.room;st.selWall=null;return render();}
+ if(ds.wall!=null&&sv==='engineers'&&st.role==='supervisor'){st.selWall=+ds.wall;render();setTimeout(()=>$('#cmtxt')?.focus(),0);return;}
+ const a=ds.w;if(!a)return;
+ if(a==='closemodal'){if(ev.target===t)closeModal();return;}
+ const H={
+ approve(){const p=proj(st.rev);p.status='approved';S.audit.unshift(['فيصل الدوسري',`اعتمد مخطط «${p.name}»`,'الآن','Chrome · ويب']);S.notifs.unshift({t:`اعتُمد مخطط «${p.name}»`,at:'الآن',r:false});wtoast('اعتُمد المخطط — يظهر الآن في بوابة العميل، ووصل إشعار للمهندس');render();},
+ return(){openModal(`<h4>إعادة للتعديل</h4><div class="fld"><label for="rsn">السبب</label><textarea id="rsn">الشكل غير مطابق للمخطط المعماري في الجدار 3، يرجى إعادة القياس.</textarea></div><div class="row" style="gap:8px"><button class="btn" data-w="doreturn">إرسال</button><button class="btn g" data-w="closemodal2">إلغاء</button></div>`);},
+ doreturn(){const p=proj(st.rev);p.status='returned';p.reason=$('#rsn').value;S.notifs.unshift({t:`أُعيد «${p.name}» للتعديل: ${p.reason}`,at:'الآن',r:false});closeModal();wtoast('أُعيد للمهندس مع السبب');render();},
+ closemodal2:closeModal,
+ addcm(){const v=$('#cmtxt').value.trim();if(!v)return;S.comments.push({pid:st.rev,room:st.room,wall:st.selWall,by:'فيصل الدوسري',text:v,at:'الآن'});S.notifs.unshift({t:`تعليق جديد على «${proj(st.rev).name}»: ${v}`,at:'الآن',r:false});st.selWall=null;wtoast('أُضيف التعليق ويظهر للمهندس داخل محرر الغرفة');render();},
+ mkshare(){openModal(`<h4>رابط مشاركة للعميل</h4><div class="fld"><label>المشروع</label><select id="shp">${S.projects.map(p=>`<option value="${p.id}" ${p.id===st.rev?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div><div class="fld"><label>الصلاحية</label><select id="shperm"><option>عرض فقط</option><option>عرض وتنزيل</option></select></div><div class="fld"><label>تاريخ الانتهاء</label><input id="shexp" type="date" value="2027-01-12"></div><div class="fld"><label>كلمة مرور (اختياري)</label><input id="shpw" value="482019"></div><button class="btn w" data-w="doshare">إنشاء الرابط</button>`);},
+ doshare(){S.shares.unshift({id:uid(),proj:$('#shp').value,token:uid(),perm:$('#shperm').value,exp:$('#shexp').value,pw:!!$('#shpw').value,views:0});closeModal();st.page=st.page==='review'?'review':'shares';wtoast('أُنشئ رابط المشاركة');render();},
+ newassign(){openModal(`<h4>مشروع جديد وإسناد</h4><div class="fld"><label>اسم المشروع</label><input value="مجمع الندى السكني"></div><div class="fld"><label>العميل</label><input value="شركة الندى العقارية"></div><div class="fld"><label>المهندسون</label><select multiple style="height:96px;padding:6px"><option selected>سارة القحطاني</option><option>عمر الحربي</option><option>هند الزهراني</option></select></div><div class="fld"><label>موعد زيارة الموقع</label><input type="datetime-local" value="2026-12-20T09:00"></div><button class="btn w" data-w="doassign">إنشاء وإسناد</button>`);},
+ doassign(){S.tasks.unshift({id:uid(),title:'زيارة موقع وقياس أولي',proj:'مجمع الندى السكني',when:'الأحد 20 ديسمبر، 9:00 ص',addr:'الرياض، حي الندى',by:'م. فيصل الدوسري',done:false});S.notifs.unshift({t:'مهمة جديدة: مجمع الندى السكني — الأحد 9:00 ص',at:'الآن',r:false});closeModal();wtoast('أُسند المشروع — وصلت مهمة وإشعار لتطبيق سارة');},
+ invite(){openModal(`<h4>دعوة مستخدم</h4><div class="fld"><label>البريد أو الجوال</label><input class="ltr" value="hind@example.com"></div><div class="fld"><label>الدور</label><select><option>مهندس</option><option>رسّام</option><option>مشرف</option></select></div><button class="btn w" data-w="doinvite">إرسال الدعوة</button>`);},
+ doinvite(){closeModal();wtoast('أُرسلت الدعوة');},
+ toggleuser(){wtoast('حُدّثت حالة الحساب داخل الفريق');},
+ 'exp-dxf'(){wtoast('أُنشئ ملف DXF (محاكاة)');},'exp-pdf'(){wtoast('أُنشئ ملف PDF (محاكاة)');},upload(){wtoast('رفع ملف معدّل كمرفق (محاكاة)');},
+ newteam(){openModal(`<h4>فريق جديد</h4><div class="fld"><label>الاسم</label><input value="المنطقة الجنوبية"></div><div class="fld"><label>المشرف</label><select><option>فيصل الدوسري</option><option>ريم العنزي</option></select></div><button class="btn w" data-w="doinvite">إنشاء</button>`);},
+ perm(){openModal(`<h4>صلاحيات المستخدم</h4>${['إنشاء مشاريع','حذف مشاريع','اعتماد المخططات','تصدير DXF','إدارة الفريق','عرض المالية'].map((x,i)=>`<label class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span class="sp">${x}</span><input type="checkbox" ${i<3?'checked':''} style="width:20px;height:20px;accent-color:var(--laser)"></label>`).join('')}<button class="btn w" style="margin-top:12px" data-w="doinvite">حفظ</button>`);},
+ resetpw(){wtoast('أُرسل رابط إعادة تعيين كلمة المرور');},trash(){wtoast('مشروعان قابلان للاسترجاع حتى 9 يناير');},transfer(){wtoast('اختر المالك الجديد (محاكاة)');},
+ newmodel(){openModal(`<h4>موديل جديد</h4><div class="fld"><label>الشركة</label><input value="Leica"></div><div class="fld"><label>الموديل</label><input class="ltr" value="DISTO D510"></div><div class="fld"><label>البروتوكول</label><select><option>BLE موثّق</option><option>SDK رسمي</option></select></div><div class="fld"><label>الحالة</label><select><option>تجريبي</option><option>مفعّل</option></select></div><button class="btn w" data-w="domodel">إضافة</button>`);},
+ domodel(){DEV.push(['Leica','DISTO D510','BLE موثّق','تجريبي',0]);closeModal();render();wtoast('أُضيف الموديل ويصل للتطبيقات عن بُعد');},
+ broadcast(){wtoast('أُرسل الإشعار الجماعي (محاكاة)');},finexp(){wtoast('أُنشئ تقرير Excel (محاكاة)');},endsess(){wtoast('أُنهيت الجلسة عن بُعد');},
+ clogin(){st.auth=true;render();},cdl(){wtoast('تنزيل الملف (محاكاة)');},
+ ccomment(){S.notifs.unshift({t:'طلب تعديل من العميل على «'+proj(st.pid).name+'»',at:'الآن',r:false});wtoast('وصل طلبك كإشعار للمشرف');}
+ };H[a]?.();}
+function webChange(ev){const t=ev.target;
+ if(t.id==='engrole'){const st=Wst.engineers;st.role=t.value;if(st.role!=='supervisor'&&['reviews','team'].includes(st.page))st.page='home';if(st.role==='draftsman'&&st.page==='shares')st.page='home';st.selWall=null;return render();}
+ if(t.id==='admrole'){Wst.admin.role=t.value;if(t.value!=='super'&&Wst.admin.page==='subs')Wst.admin.page='home';return render();}
+ if(t.id==='cproj'){Wst.client.pid=t.value;return render();}
+ if(t.dataset.dst!=null){DEV[+t.dataset.dst][3]=t.value;S.audit.unshift(['ريم العنزي',`غيّرت حالة «${DEV[+t.dataset.dst][1]}» إلى ${t.value}`,'الآن','Chrome · ويب']);wtoast(`أصبح «${DEV[+t.dataset.dst][1]}» ${t.value} — يُطبّق عن بُعد`);return;}
+ if(t.dataset.dw!=null){const st=Wst.engineers;const{r}=findRoom(st.room);r.walls[+t.dataset.dw].l=toM(+t.value);wtoast('حُدّث البعد ويُزامن مع التطبيق');return render();}
+}
+
+// ================= SHELL =================
+function render(){
+ const m=$('#main');const s=S.surface;
+ document.querySelectorAll('#surf a').forEach(a=>a.setAttribute('aria-current',a.dataset.s===s));
+ if(s==='app'){
+  if(!$('#phone')){m.innerHTML=`<div class="stage"><div><div class="ph" id="phone"><div class="scr"><div class="sbar"><span>9:41</span><span><svg id="pbt" class="ic sm" viewBox="0 0 24 24" style="width:14px;height:14px">${P.bt}</svg><svg viewBox="0 0 24 12" width="22"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.5" fill="currentColor"/></svg></span></div><div class="body" id="pbody"></div><nav class="nav" id="pnav"></nav><div id="psheet"></div><div id="ptoast"></div></div></div></div>
+   <div class="side"><h2>تطبيق المهندس</h2><p>نموذج Flutter لأندرويد و iOS. جرّب المسار الكامل: اربط جهاز الليزر من «الأجهزة»، افتح غرفة، فعّل التعبئة التلقائية، واضغط زر القياس الأحمر لتنتقل القراءة إلى الجدار المحدد ثم التالي. غيّر طولًا يدويًا لترى تنبيه عدم انغلاق الشكل واقتراح التصحيح.</p>
+   <p style="font-size:14px">انتقل مباشرة إلى أي شاشة:</p><div class="flow" id="flow"></div></div></div>`;
+   const ph=$('#phone');ph.addEventListener('click',appClick);ph.addEventListener('input',appInput);ph.addEventListener('change',appChange);ph.addEventListener('pointerdown',appDown);ph.addEventListener('pointermove',appMove);ph.addEventListener('pointerup',appUp);
+   $('#flow').addEventListener('click',appClick);
+  }
+  renderApp();return;
+ }
+ m.innerHTML=s==='engineers'?engPanel():s==='admin'?adminPanel():clientPanel();
+}
+document.addEventListener('click',e=>{if(S.surface!=='app'||e.target.closest('#wmodal'))webClick(e);});
+document.addEventListener('change',e=>{if(S.surface!=='app'||e.target.closest('#wmodal'))webChange(e);});
+function route(){const h=location.hash.slice(1);S.surface=['app','engineers','admin','client'].includes(h)?h:'app';render();}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+<div id="wmodal"></div><div id="wtoast"></div>
+</body>
+</html>
